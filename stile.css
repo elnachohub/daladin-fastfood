@@ -246,14 +246,6 @@ address { font-style: normal; font-size: 1.15rem; margin-bottom: 20px; }
 /* ---------- Carne km 0 e surgelati ---------- */
 .surg { color: var(--zafferano); font-weight: 800; margin-left: 2px; }
 .nota-surgelati { color: var(--testo-tenue); font-size: .9rem; margin: 20px 0 0; }
-.carne {
-  background: var(--fondo-2); border-radius: var(--raggio);
-  border: 1px solid var(--bordo); margin-top: 24px; margin-bottom: 24px;
-  /* Il riquadro non deve toccare i bordi dello schermo su telefono. */
-  width: calc(100% - 32px);
-}
-.carne h2 { color: var(--zafferano); }
-.carne p { font-size: 1.1rem; max-width: 60ch; margin: 0; }
 
 /* ---------- Prezzo "Menù" sotto il prezzo ----------
    Due colonne: a sinistra nome e descrizione, a destra prezzo e prezzo
@@ -263,3 +255,23 @@ address { font-style: normal; font-size: 1.15rem; margin-bottom: 20px; }
 .piatto .prezzo-menu {
   grid-column: 2; grid-row: 2; text-align: right; white-space: nowrap;
 }
+
+/* ---------- Punti di forza ----------
+   2×2 su telefono, 4 in fila da tablet in su. La parola grande in
+   zafferano è quella che l'occhio coglie anche scorrendo veloce. */
+.forza { padding-top: 0; padding-bottom: 16px; }
+.forza ul {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+}
+@media (min-width: 760px) { .forza ul { grid-template-columns: repeat(4, 1fr); } }
+.forza li {
+  background: var(--fondo-2); border: 1px solid var(--bordo);
+  border-radius: var(--raggio); padding: 18px 16px;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.forza strong {
+  font-family: var(--titoli); font-weight: 800; font-size: 1.9rem;
+  line-height: 1; color: var(--zafferano); letter-spacing: -.02em;
+}
+.forza span { color: var(--testo-tenue); font-size: .92rem; line-height: 1.35; }
