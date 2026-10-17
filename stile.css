@@ -178,7 +178,7 @@ address { font-style: normal; font-size: 1.15rem; margin-bottom: 20px; }
 /* ---------- Barra fissa (solo telefono) ---------- */
 .barra-mobile {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
-  display: grid; grid-template-columns: 1fr 1fr 1.2fr;
+  display: grid; grid-template-columns: repeat(3, 1fr) 1.2fr;
   background: var(--fondo-2); border-top: 1px solid var(--bordo);
   /* Rispetta la "tacca" in basso degli iPhone. */
   padding-bottom: env(safe-area-inset-bottom);
@@ -209,3 +209,23 @@ address { font-style: normal; font-size: 1.15rem; margin-bottom: 20px; }
   html { scroll-behavior: auto; }
   .bottone { transition: none; }
 }
+
+/* ---------- Aperto/chiuso, voto, riga di oggi ---------- */
+.stato {
+  display: inline-block; margin: 0 0 14px; padding: 4px 12px; border-radius: 999px;
+  font-weight: 700; font-size: .85rem;
+}
+/* Pallino davanti: si capisce lo stato anche senza leggere. */
+.stato::before { content: "● "; }
+.stato.aperto { background: rgba(80, 180, 100, .16); color: #7fd894; }
+.stato.chiuso { background: rgba(217, 75, 43, .16); color: #f08a72; }
+.voto {
+  display: inline-block; margin-top: 18px; color: var(--testo-tenue);
+  text-decoration: none; font-size: .95rem;
+}
+.voto span { color: var(--zafferano); letter-spacing: .05em; }
+.orari tr.oggi th, .orari tr.oggi td { color: var(--zafferano); }
+.orari tr.oggi th::after { content: " · oggi"; font-weight: 400; font-size: .85em; }
+.orari td { line-height: 1.5; }
+.recensioni .bottone { margin-top: 24px; }
+.avviso-prezzi { color: var(--rosso); font-weight: 600; margin-bottom: 20px; padding: 8px 0; }

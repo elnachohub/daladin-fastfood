@@ -21,7 +21,8 @@
        questo è un fast food (non un ristorante generico), dove si trova e cosa
        serve. Inseriamo SOLO dati verificati: un orario sbagliato qui
        finisce dritto nei risultati di ricerca.
-       DA COMPLETARE quando li abbiamo: "telephone", "openingHoursSpecification", "image". -->
+       Niente voto in stelle qui: Google non mostra le stelle che un locale
+       dichiara su se stesso, e rischia di considerarlo spam. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -38,6 +39,13 @@
     "servesCuisine": ["French tacos", "Panini", "Fritti"],
     "priceRange": "€",
     "hasMenu": "#menu",
+    "telephone": "+39 0464 665020",
+    "geo": { "@type": "GeoCoordinates", "latitude": 45.8852102, "longitude": 11.0440988 },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "11:00", "closes": "14:30" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "18:00", "closes": "23:30" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "17:30", "closes": "23:30" }
+    ],
     "acceptsReservations": false
   }
   </script>
@@ -62,19 +70,25 @@
     <section class="apertura">
       <div class="apertura-testo">
         <p class="occhiello">Fast food · Rovereto</p>
+        <!-- Stato "aperto/chiuso" calcolato dallo script in fondo alla pagina.
+             Parte vuoto: se lo script non gira, semplicemente non compare. -->
+        <p class="stato" id="stato" hidden></p>
         <h1>Il French Tacos <span>di Rovereto.</span></h1>
-        <!-- DA COMPLETARE: una riga vera scritta col proprietario
-             (es. da quando è aperto, cosa rende buono il suo French Tacos). -->
-        <p class="sottotitolo">French tacos, panini e fritti fatti al momento. In Via Santa Maria 36, nel centro di Rovereto.</p>
+        <!-- "Carne preparata da loro" viene dalle recensioni Google: farlo
+             confermare al proprietario, e se vuole aggiungere una riga sua. -->
+        <p class="sottotitolo">French tacos, panini e fritti, con pollo, manzo e salsiccia preparati da loro. In Via Santa Maria 36, nel centro di Rovereto.</p>
         <div class="azioni">
           <a class="bottone primario" href="#menu">Guarda il menu</a>
-          <a class="bottone" href="#ordina">Ordina a domicilio</a>
+          <a class="bottone" href="tel:+390464665020">Chiama 0464 665020</a>
         </div>
+        <!-- Voto e numero copiati a mano dalla scheda Google (17/10/2026):
+             vanno aggiornati ogni tanto, non si aggiornano da soli. -->
+        <a class="voto" href="#recensioni"><span aria-hidden="true">★★★★★</span> 5,0 su Google · 37 recensioni</a>
       </div>
-      <!-- Foto principale. DA COMPLETARE con una foto vera del piatto forte
-           (originale dal proprietario, non scaricata da app di terzi).
-         Le foto si aggiungono dopo l'approvazione del sito.
-           Va messa in img/apertura.jpg, circa 1200px di lato. -->
+      <!-- FOTO PROVVISORIE: tutte quelle in img/provvisorie/ vengono dal listino
+           Deliveroo del locale. Prima di pubblicare: chiedere al proprietario gli
+           originali (e se può usarle fuori da Deliveroo), poi sostituire i file
+           tenendo lo stesso nome. Quelle mancanti si aggiungono dopo l'ok. -->
       <figure class="apertura-foto">
         <!-- fetchpriority="high": è la prima cosa che si vede, il browser la
              scarica prima di tutto il resto. Niente lazy qui. -->
@@ -90,6 +104,10 @@
          la versione "Menù" (si presume patatine + bibita).
          Per aggiungere un piatto copia una riga <li class="piatto">. -->
     <section id="menu" class="sezione">
+      <!-- I prezzi qui sotto sono quelli di Deliveroo, più alti del banco. Su
+           Google non c'è un listino: servono quelli veri dal proprietario
+           (basta una foto del cartellone). Poi togliere questa classe. -->
+      <div class="da-completare-blocco avviso-prezzi">Prezzi provvisori presi da Deliveroo: vanno sostituiti con quelli del banco.</div>
       <h2>Il menu</h2>
       <p class="nota-sezione">Prezzi in euro. Ogni piatto c'è anche in versione <strong>Menù</strong>. Chiedi pure per allergeni.</p>
 
@@ -165,32 +183,37 @@
       <img src="img/provvisorie/crispy-tenders.jpg" alt="Crispy tenders con patatine" width="900" height="900" loading="lazy">
     </section>
 
-    <!-- RECENSIONI: DA COMPLETARE con 3 recensioni vere da Google, brevi,
-         nome abbreviato (es. "Marco R."). Mai inventate. -->
-    <section class="sezione recensioni da-completare-blocco">
+    <!-- RECENSIONI: estratti brevi di recensioni vere dalla scheda Google
+         (17/10/2026), nome abbreviato per rispetto di chi le ha scritte.
+         Mai inventarle né modificarle: se si cambiano, si copiano di nuovo. -->
+    <section id="recensioni" class="sezione recensioni">
       <h2>Dicono di noi</h2>
+      <p class="nota-sezione">5,0 su 5 con 37 recensioni su Google.</p>
       <div class="recensioni-griglia">
-        <blockquote><p>"Recensione vera da Google, una o due frasi."</p><cite>Nome I.</cite></blockquote>
-        <blockquote><p>"Recensione vera da Google, una o due frasi."</p><cite>Nome I.</cite></blockquote>
-        <blockquote><p>"Recensione vera da Google, una o due frasi."</p><cite>Nome I.</cite></blockquote>
+        <blockquote><p>"La carne è freschissima, tutto preparato da loro: pollo, manzo, salsicce."</p><cite>Giuseppe R.</cite></blockquote>
+        <blockquote><p>"I French tacos sono gustosi, abbondanti e preparati con ingredienti di qualità."</p><cite>Chaima C.</cite></blockquote>
+        <blockquote><p>"Visto che era la mia prima volta e non sapevo cosa prendere mi hanno gentilmente aiutato a scegliere in base alle mie preferenze."</p><cite>Cristian P.</cite></blockquote>
       </div>
+      <a class="bottone" href="https://www.google.com/maps?cid=6748671557707366770" target="_blank" rel="noopener">Leggi tutte le recensioni</a>
     </section>
 
     <!-- ORARI + DOVE: affiancati perché rispondono alla stessa domanda:
          "posso andarci adesso?". -->
     <section class="sezione info">
-      <div id="orari" class="riquadro da-completare-blocco">
+      <div id="orari" class="riquadro">
         <h2>Orari</h2>
-        <!-- DA COMPLETARE dalla scheda Google. Tabella vera (non immagine)
-             così si legge anche con lo screen reader. -->
+        <!-- Dalla scheda Google (17/10/2026). Tabella vera, non immagine, così
+             si legge anche con lo screen reader. data-giorno = numero del giorno
+             come lo conta JavaScript (0 = domenica): serve per evidenziare oggi.
+             Se cambiano gli orari, aggiornare ANCHE lo script e i dati per Google. -->
         <table class="orari">
-          <tr><th scope="row">Lunedì</th><td>--:-- – --:--</td></tr>
-          <tr><th scope="row">Martedì</th><td>--:-- – --:--</td></tr>
-          <tr><th scope="row">Mercoledì</th><td>--:-- – --:--</td></tr>
-          <tr><th scope="row">Giovedì</th><td>--:-- – --:--</td></tr>
-          <tr><th scope="row">Venerdì</th><td>--:-- – --:--</td></tr>
-          <tr><th scope="row">Sabato</th><td>--:-- – --:--</td></tr>
-          <tr><th scope="row">Domenica</th><td>--:-- – --:--</td></tr>
+          <tr data-giorno="1"><th scope="row">Lunedì</th><td>11:00 – 14:30<br>18:00 – 23:30</td></tr>
+          <tr data-giorno="2"><th scope="row">Martedì</th><td>11:00 – 14:30<br>18:00 – 23:30</td></tr>
+          <tr data-giorno="3"><th scope="row">Mercoledì</th><td>11:00 – 14:30<br>18:00 – 23:30</td></tr>
+          <tr data-giorno="4"><th scope="row">Giovedì</th><td>11:00 – 14:30<br>18:00 – 23:30</td></tr>
+          <tr data-giorno="5"><th scope="row">Venerdì</th><td>11:00 – 14:30<br>18:00 – 23:30</td></tr>
+          <tr data-giorno="6"><th scope="row">Sabato</th><td>11:00 – 14:30<br>18:00 – 23:30</td></tr>
+          <tr data-giorno="0"><th scope="row">Domenica</th><td>17:30 – 23:30</td></tr>
         </table>
       </div>
 
@@ -209,6 +232,7 @@
           <li>Sul posto</li>
           <li>Da asporto</li>
           <li>A domicilio</li>
+          <li>Ingresso accessibile</li>
         </ul>
       </div>
     </section>
@@ -218,7 +242,7 @@
          città, serve il link della pagina del locale. -->
     <section id="ordina" class="sezione ordina">
       <h2>Lo vuoi a casa?</h2>
-      <p>Ordina sulle app di consegna e arriva caldo.</p>
+      <p>Ordina sulle app di consegna, oppure chiama e passa a ritirare.</p>
       <div class="azioni">
         <a class="bottone primario" href="https://glovoapp.com/it/it/rovereto/" target="_blank" rel="noopener">Ordina su Glovo</a>
         <a class="bottone" href="https://deliveroo.it/it/menu/trento/rovereto-centro/daladin-fast-food-via-s-maria-36" target="_blank" rel="noopener">Ordina su Deliveroo</a>
@@ -230,18 +254,51 @@
   <footer class="piede">
     <p class="logo">D'Aladin</p>
     <p>Fast food · Via Santa Maria 36 · Rovereto (TN)</p>
-    <!-- DA COMPLETARE: telefono, Instagram/Facebook, P. IVA (obbligatoria
+    <p><a href="tel:+390464665020">0464 665020</a></p>
+    <!-- DA COMPLETARE: Instagram/Facebook se ci sono, e P. IVA (obbligatoria
          sul sito di un'attività commerciale in Italia). -->
-    <p class="da-completare">Telefono · Instagram · P. IVA</p>
+    <p class="da-completare">Instagram · P. IVA</p>
   </footer>
 
   <!-- Barra fissa in basso, solo su telefono: i due gesti che servono mentre
        hai fame, sempre sotto il pollice, qualunque punto della pagina. -->
   <nav class="barra-mobile" aria-label="Azioni rapide">
     <a href="#menu">Menu</a>
-    <a href="https://www.google.com/maps/search/?api=1&amp;query=D%27Aladin+Fast+Food+Via+Santa+Maria+36+Rovereto" target="_blank" rel="noopener">Indicazioni</a>
+    <a href="tel:+390464665020">Chiama</a>
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=D%27Aladin+Fast+Food+Via+Santa+Maria+36+Rovereto" target="_blank" rel="noopener">Mappa</a>
     <a class="evidenza" href="#ordina">Ordina</a>
   </nav>
 
+  <!-- "Aperto ora / Chiuso": l'unica riga di JavaScript del sito. Risponde
+       alla domanda che uno ha davvero quando apre la pagina affamato.
+       Usa l'ora di Rovereto (Europe/Rome), non quella del telefono, così
+       funziona anche per chi lo guarda dall'estero. -->
+  <script>
+    (function () {
+      // Fasce di apertura per giorno (0 = domenica), in minuti dalla mezzanotte.
+      // 11:00 = 660, 14:30 = 870, 18:00 = 1080, 17:30 = 1050, 23:30 = 1410.
+      var feriale = [[660, 870], [1080, 1410]];
+      var fasce = { 0: [[1050, 1410]], 1: feriale, 2: feriale, 3: feriale, 4: feriale, 5: feriale, 6: feriale };
+
+      // Ricava giorno e ora a Rovereto, qualunque sia il fuso del visitatore.
+      var parti = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Europe/Rome', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+      }).formatToParts(new Date());
+      var val = {};
+      parti.forEach(function (p) { val[p.type] = p.value; });
+      var giorno = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(val.weekday);
+      var minuti = parseInt(val.hour, 10) * 60 + parseInt(val.minute, 10);
+
+      var aperto = fasce[giorno].some(function (f) { return minuti >= f[0] && minuti < f[1]; });
+      var stato = document.getElementById('stato');
+      stato.textContent = aperto ? 'Aperto ora' : 'Chiuso ora';
+      stato.className = 'stato ' + (aperto ? 'aperto' : 'chiuso');
+      stato.hidden = false;
+
+      // Evidenzia la riga di oggi nella tabella orari.
+      var oggi = document.querySelector('.orari tr[data-giorno="' + giorno + '"]');
+      if (oggi) oggi.classList.add('oggi');
+    })();
+  </script>
 </body>
 </html>

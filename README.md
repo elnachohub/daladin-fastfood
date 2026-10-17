@@ -16,17 +16,20 @@ poi apri http://localhost:8040
 - `img/provvisorie/` — foto dei piatti dal listino Deliveroo (vedi sotto)
 
 ## Fonti dei dati
-- Menu e prezzi: listino Deliveroo, letto il 17/10/2026.
-- Indirizzo: Deliveroo + elenchi stradali.
+- Scheda Google Maps (17/10/2026): indirizzo, telefono 0464 665020, orari, voto 5,0 (37), 3 recensioni.
+  Link: https://www.google.com/maps?cid=6748671557707366770
+- Menu: listino Deliveroo (17/10/2026). **Prezzi provvisori**: Deliveroo li gonfia e su Google
+  non c'è un listino.
 
 ## Prima di pubblicare (cercare "DA COMPLETARE" nel codice)
-1. **Prezzi**: confermarli col proprietario. Quelli delle app spesso sono più alti del banco.
-   Confermare anche cosa include la versione "Menù".
-2. **Orari** (Deliveroo dice solo "chiude alle 23:30").
-3. **Telefono**, social, **P. IVA** nel piede (obbligatoria per un'attività in Italia).
-4. **Recensioni**: 3 vere da Google, brevi, nome abbreviato.
-5. **Link Glovo** diretto alla pagina del locale.
-6. **Foto**: quelle in `img/provvisorie/` vengono da Deliveroo. Chiedere al proprietario gli
-   originali e il permesso di usarle fuori da Deliveroo; sostituire i file con lo stesso nome.
-   Foto mancanti (locale, bancone) si aggiungono dopo l'approvazione.
-7. Una riga vera di storia nella sottotitolazione dell'apertura.
+1. **Prezzi veri del banco**: basta una foto del cartellone. Confermare cosa include il "Menù".
+2. **P. IVA** nel piede (obbligatoria per un'attività in Italia) e Instagram se c'è.
+3. **Link Glovo** diretto alla pagina del locale.
+4. **Foto**: quelle in `img/provvisorie/` vengono da Deliveroo. Servono gli originali e il permesso
+   di usarle fuori da Deliveroo; si sostituiscono tenendo lo stesso nome. Le mancanti (locale,
+   bancone, insegna) si aggiungono dopo l'approvazione.
+5. Far confermare la frase "carne preparata da loro" (viene dalle recensioni).
+
+## Se cambiano gli orari
+Vanno aggiornati in **tre** punti di `index.html`: la tabella, lo script "Aperto ora" in fondo e i
+dati per Google (`openingHoursSpecification`) in alto.
