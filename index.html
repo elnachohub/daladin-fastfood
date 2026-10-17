@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Titolo e descrizione: sono le due righe che Google mostra nei risultati.
+       "Rovereto" e "fast food" ci devono stare perché sono le parole che la
+       gente scrive davvero quando cerca dove mangiare. -->
+  <title>D'Aladin Fast Food · French Tacos a Rovereto</title>
+  <meta name="description" content="D'Aladin, fast food in Via Santa Maria 36 a Rovereto: French tacos, panini, insalate e fritti. Sul posto, da asporto o a domicilio. Menu e prezzi.">
+  <meta name="theme-color" content="#1c1410">
+
+  <!-- Un solo font esterno, per i titoli. Il testo normale usa il font del
+       telefono: zero attesa e già ottimizzato per lo schermo. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="stile.css">
+
+  <!-- Dati strutturati: dicono a Google, in un formato che legge da solo, che
+       questo è un fast food (non un ristorante generico), dove si trova e cosa
+       serve. Inseriamo SOLO dati verificati: un orario sbagliato qui
+       finisce dritto nei risultati di ricerca.
+       DA COMPLETARE quando li abbiamo: "telephone", "openingHoursSpecification", "image". -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FastFoodRestaurant",
+    "name": "D'Aladin Fast Food",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Via Santa Maria 36",
+      "addressLocality": "Rovereto",
+      "postalCode": "38068",
+      "addressRegion": "TN",
+      "addressCountry": "IT"
+    },
+    "servesCuisine": ["French tacos", "Panini", "Fritti"],
+    "priceRange": "€",
+    "hasMenu": "#menu",
+    "acceptsReservations": false
+  }
+  </script>
+</head>
+<body>
+
+  <a class="salta" href="#menu">Vai al menu</a>
+
+  <header class="testata">
+    <a class="logo" href="#top" aria-label="D'Aladin, torna su">D'Aladin</a>
+    <nav aria-label="Sezioni">
+      <a href="#menu">Menu</a>
+      <a href="#orari">Orari</a>
+      <a href="#dove">Dove siamo</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- APERTURA: in un colpo d'occhio chi siamo, dove, e i due gesti che
+         contano (ordinare / guardare il menu). Niente slogan lunghi. -->
+    <section class="apertura">
+      <div class="apertura-testo">
+        <p class="occhiello">Fast food · Rovereto</p>
+        <h1>Il French Tacos <span>di Rovereto.</span></h1>
+        <!-- DA COMPLETARE: una riga vera scritta col proprietario
+             (es. da quando è aperto, cosa rende buono il suo French Tacos). -->
+        <p class="sottotitolo">French tacos, panini e fritti fatti al momento. In Via Santa Maria 36, nel centro di Rovereto.</p>
+        <div class="azioni">
+          <a class="bottone primario" href="#menu">Guarda il menu</a>
+          <a class="bottone" href="#ordina">Ordina a domicilio</a>
+        </div>
+      </div>
+      <!-- Foto principale. DA COMPLETARE con una foto vera del piatto forte
+           (originale dal proprietario, non scaricata da app di terzi).
+         Le foto si aggiungono dopo l'approvazione del sito.
+           Va messa in img/apertura.jpg, circa 1200px di lato. -->
+      <figure class="apertura-foto">
+        <!-- fetchpriority="high": è la prima cosa che si vede, il browser la
+             scarica prima di tutto il resto. Niente lazy qui. -->
+        <img src="img/provvisorie/french-tacos-kofte.jpg" alt="French Tacos al kofte tagliato a metà, con patatine e due salse" width="900" height="900" fetchpriority="high">
+      </figure>
+    </section>
+
+    <!-- MENU: è il motivo per cui la gente apre il sito, quindi è testo vero
+         (Google lo legge, si ingrandisce, si legge al sole) e non un'immagine.
+         Fonte: listino Deliveroo del 17/10/2026. ATTENZIONE: i prezzi delle app
+         di consegna spesso sono più alti di quelli al banco → farli confermare
+         al proprietario prima di pubblicare. Da confermare anche cosa include
+         la versione "Menù" (si presume patatine + bibita).
+         Per aggiungere un piatto copia una riga <li class="piatto">. -->
+    <section id="menu" class="sezione">
+      <h2>Il menu</h2>
+      <p class="nota-sezione">Prezzi in euro. Ogni piatto c'è anche in versione <strong>Menù</strong>. Chiedi pure per allergeni.</p>
+
+      <div class="menu-griglia">
+        <article class="categoria">
+          <h3>French Tacos</h3>
+          <p class="nota-cat">Con patatine, insalata, pomodoro, formaggio e salsa a scelta.</p>
+          <ul>
+            <li class="piatto"><span class="nome">Pollo</span><span class="prezzo">8,50</span><span class="prezzo-menu" title="Prezzo in versione Menù">Menù 11,00</span></li>
+            <li class="piatto"><span class="nome">Manzo</span><span class="prezzo">8,50</span><span class="prezzo-menu" title="Prezzo in versione Menù">Menù 11,00</span></li>
+            <li class="piatto"><span class="nome">Kofte (Cevapcici)</span><span class="prezzo">8,50</span><span class="prezzo-menu" title="Prezzo in versione Menù">Menù 11,00</span></li>
+            <li class="piatto"><span class="nome">Tenders</span><span class="prezzo">8,50</span><span class="prezzo-menu" title="Prezzo in versione Menù">Menù 11,00</span></li>
+            <li class="piatto"><span class="nome">Vegetariano</span><span class="prezzo">8,50</span><span class="prezzo-menu" title="Prezzo in versione Menù">Menù 11,00</span></li>
+          </ul>
+        </article>
+
+        <article class="categoria">
+          <img class="foto-cat" src="img/provvisorie/panino-pollo.jpg" alt="Panino al pollo con patatine" width="900" height="900" loading="lazy">
+          <h3>Panini</h3>
+          <p class="nota-cat">Con insalata mista, pomodori, cipolle, cetriolini e salsa a scelta.</p>
+          <ul>
+            <li class="piatto"><span class="nome">Pollo</span><span class="prezzo">8,00</span><span class="prezzo-menu" title="Prezzo in versione Menù">Menù 10,50</span></li>
+            <li class="piatto"><span class="nome">Manzo</span><span class="prezzo">8,00</span><span class="prezzo-menu" title="Prezzo in versione Menù">Menù 10,50</span></li>
+            <li class="piatto"><span class="nome">Kofte (Cevapcici)</span><span class="prezzo">8,00</span><span class="prezzo-menu" title="Prezzo in versione Menù">Menù 10,50</span></li>
+            <li class="piatto"><span class="nome">Salsiccia</span><span class="prezzo">8,00</span><span class="prezzo-menu" title="Prezzo in versione Menù">Menù 10,50</span></li>
+            <li class="piatto"><span class="nome">Vegetariano</span><span class="prezzo">8,00</span><span class="prezzo-menu" title="Prezzo in versione Menù">Menù 10,50</span></li>
+          </ul>
+        </article>
+
+        <article class="categoria">
+          <img class="foto-cat" src="img/provvisorie/insalata-pollo.jpg" alt="Insalata con pollo croccante" width="900" height="900" loading="lazy">
+          <h3>Insalate</h3>
+          <ul>
+            <li class="piatto"><span class="nome">Pollo</span><span class="prezzo">10,00</span><span class="prezzo-menu" title="Prezzo in versione Menù">Menù 12,50</span></li>
+            <li class="piatto"><span class="nome">Manzo</span><span class="prezzo">10,00</span><span class="prezzo-menu" title="Prezzo in versione Menù">Menù 10,50</span></li>
+            <li class="piatto"><span class="nome">Salsiccia</span><span class="prezzo">10,00</span><span class="prezzo-menu" title="Prezzo in versione Menù">Menù 10,50</span></li>
+            <li class="piatto"><span class="nome">Merguez</span><span class="prezzo">10,00</span><span class="prezzo-menu" title="Prezzo in versione Menù">Menù 10,50</span></li>
+          </ul>
+        </article>
+
+        <article class="categoria">
+          <img class="foto-cat" src="img/provvisorie/mozzarella-sticks.jpg" alt="Mozzarella sticks" width="900" height="900" loading="lazy">
+          <h3>Fritti</h3>
+          <ul>
+            <li class="piatto"><span class="nome">Crispy Tenders · 4 pz</span><span class="prezzo">7,00</span><span class="prezzo-menu" title="Prezzo in versione Menù">Menù 9,50</span></li>
+            <li class="piatto"><span class="nome">Crispy Tenders · 8 pz</span><span class="prezzo">11,00</span></li>
+            <li class="piatto"><span class="nome">Nuggets · 6 pz</span><span class="prezzo">5,50</span></li>
+            <li class="piatto"><span class="nome">Mozzarella Sticks · 6 pz</span><span class="prezzo">5,50</span></li>
+            <li class="piatto"><span class="nome">Onion Rings · 6 pz</span><span class="prezzo">4,50</span></li>
+            <li class="piatto"><span class="nome">Patatine piccole</span><span class="prezzo">3,50</span></li>
+            <li class="piatto"><span class="nome">Patatine grandi</span><span class="prezzo">4,50</span></li>
+          </ul>
+        </article>
+
+        <article class="categoria">
+          <h3>Da bere</h3>
+          <p class="nota-cat">Lattine 33 cl.</p>
+          <ul>
+            <li class="piatto"><span class="nome">Coca-Cola · Coca-Cola Zero</span><span class="prezzo">2,00</span></li>
+            <li class="piatto"><span class="nome">Fanta · Sprite</span><span class="prezzo">2,00</span></li>
+            <li class="piatto"><span class="nome">Estathé limone · pesca</span><span class="prezzo">2,00</span></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- FOTO: tre scatti bastano. Più foto = sito più lento, e per un fast
+         food il menu conta più della galleria. Da sostituire con foto del
+         locale e del bancone quando il proprietario le manda. -->
+    <section class="sezione galleria" aria-label="Foto dei piatti">
+      <img src="img/provvisorie/copertina.jpg" alt="Piadine, pollo fritto e insalata con pollo croccante" width="900" height="900" loading="lazy">
+      <img src="img/provvisorie/panino-kofte.jpg" alt="Panino al kofte con patatine e salse" width="900" height="900" loading="lazy">
+      <img src="img/provvisorie/crispy-tenders.jpg" alt="Crispy tenders con patatine" width="900" height="900" loading="lazy">
+    </section>
+
+    <!-- RECENSIONI: DA COMPLETARE con 3 recensioni vere da Google, brevi,
+         nome abbreviato (es. "Marco R."). Mai inventate. -->
+    <section class="sezione recensioni da-completare-blocco">
+      <h2>Dicono di noi</h2>
+      <div class="recensioni-griglia">
+        <blockquote><p>"Recensione vera da Google, una o due frasi."</p><cite>Nome I.</cite></blockquote>
+        <blockquote><p>"Recensione vera da Google, una o due frasi."</p><cite>Nome I.</cite></blockquote>
+        <blockquote><p>"Recensione vera da Google, una o due frasi."</p><cite>Nome I.</cite></blockquote>
+      </div>
+    </section>
+
+    <!-- ORARI + DOVE: affiancati perché rispondono alla stessa domanda:
+         "posso andarci adesso?". -->
+    <section class="sezione info">
+      <div id="orari" class="riquadro da-completare-blocco">
+        <h2>Orari</h2>
+        <!-- DA COMPLETARE dalla scheda Google. Tabella vera (non immagine)
+             così si legge anche con lo screen reader. -->
+        <table class="orari">
+          <tr><th scope="row">Lunedì</th><td>--:-- – --:--</td></tr>
+          <tr><th scope="row">Martedì</th><td>--:-- – --:--</td></tr>
+          <tr><th scope="row">Mercoledì</th><td>--:-- – --:--</td></tr>
+          <tr><th scope="row">Giovedì</th><td>--:-- – --:--</td></tr>
+          <tr><th scope="row">Venerdì</th><td>--:-- – --:--</td></tr>
+          <tr><th scope="row">Sabato</th><td>--:-- – --:--</td></tr>
+          <tr><th scope="row">Domenica</th><td>--:-- – --:--</td></tr>
+        </table>
+      </div>
+
+      <div id="dove" class="riquadro">
+        <h2>Dove siamo</h2>
+        <address>
+          D'Aladin Fast Food<br>
+          Via Santa Maria 36<br>
+          38068 Rovereto (TN)
+        </address>
+        <!-- Niente mappa incorporata: quella di Google installa cookie (servirebbe
+             il banner del consenso) e pesa più di tutto il resto del sito.
+             Un link apre direttamente l'app Mappe del telefono. -->
+        <a class="bottone primario" href="https://www.google.com/maps/search/?api=1&amp;query=D%27Aladin+Fast+Food+Via+Santa+Maria+36+Rovereto" target="_blank" rel="noopener">Portami lì</a>
+        <ul class="servizi">
+          <li>Sul posto</li>
+          <li>Da asporto</li>
+          <li>A domicilio</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ORDINA: i link alle app di consegna. DA COMPLETARE con i link diretti
+         alla pagina del locale. Deliveroo è quello giusto; Glovo punta ancora alla
+         città, serve il link della pagina del locale. -->
+    <section id="ordina" class="sezione ordina">
+      <h2>Lo vuoi a casa?</h2>
+      <p>Ordina sulle app di consegna e arriva caldo.</p>
+      <div class="azioni">
+        <a class="bottone primario" href="https://glovoapp.com/it/it/rovereto/" target="_blank" rel="noopener">Ordina su Glovo</a>
+        <a class="bottone" href="https://deliveroo.it/it/menu/trento/rovereto-centro/daladin-fast-food-via-s-maria-36" target="_blank" rel="noopener">Ordina su Deliveroo</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="piede">
+    <p class="logo">D'Aladin</p>
+    <p>Fast food · Via Santa Maria 36 · Rovereto (TN)</p>
+    <!-- DA COMPLETARE: telefono, Instagram/Facebook, P. IVA (obbligatoria
+         sul sito di un'attività commerciale in Italia). -->
+    <p class="da-completare">Telefono · Instagram · P. IVA</p>
+  </footer>
+
+  <!-- Barra fissa in basso, solo su telefono: i due gesti che servono mentre
+       hai fame, sempre sotto il pollice, qualunque punto della pagina. -->
+  <nav class="barra-mobile" aria-label="Azioni rapide">
+    <a href="#menu">Menu</a>
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=D%27Aladin+Fast+Food+Via+Santa+Maria+36+Rovereto" target="_blank" rel="noopener">Indicazioni</a>
+    <a class="evidenza" href="#ordina">Ordina</a>
+  </nav>
+
+</body>
+</html>

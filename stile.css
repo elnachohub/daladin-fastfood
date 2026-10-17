@@ -1,0 +1,211 @@
+/* D'Aladin Fast Food — stile unico del sito.
+   Scelte di fondo:
+   - Colori presi dalle foto dei piatti (legno caldo, salsa, patatine), così
+     sito e cibo sembrano la stessa cosa.
+   - Pensato prima per il telefono: la versione desktop è un "di più".
+   - Nessuna libreria: un fast food non ha bisogno di framework, e meno roba
+     da scaricare = sito che si apre subito anche col 4G in fila. */
+
+:root {
+  --fondo: #1c1410;        /* marrone quasi nero, come il legno in ombra */
+  --fondo-2: #2a1e17;      /* riquadri, un gradino più chiaro del fondo */
+  --testo: #fbf3e8;        /* crema, meno duro del bianco puro sullo scuro */
+  --testo-tenue: #cdbba6;
+  --zafferano: #f5a524;    /* accento principale: patatine/salsa curry */
+  --rosso: #d94b2b;        /* secondo accento: salsa piccante, usato poco */
+  --bordo: rgba(251, 243, 232, .14);
+  --raggio: 18px;
+  --larghezza: 1120px;
+  --titoli: "Bricolage Grotesque", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+/* Le ancore (#menu, #orari…) non devono finire sotto la testata fissa. */
+:target, section[id] { scroll-margin-top: 80px; }
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--testo);
+  font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Spazio per la barra fissa in basso su telefono, così non copre il piede. */
+  padding-bottom: 72px;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--titoli); line-height: 1.05; margin: 0; }
+h2 { font-size: clamp(2rem, 6vw, 3rem); margin-bottom: .4em; }
+
+/* Link nascosto per chi naviga da tastiera: appare solo se riceve il focus. */
+.salta {
+  position: absolute; left: -999px; top: 8px;
+  background: var(--zafferano); color: var(--fondo); padding: 8px 14px; border-radius: 8px;
+}
+.salta:focus { left: 8px; z-index: 100; }
+:focus-visible { outline: 3px solid var(--zafferano); outline-offset: 3px; }
+
+/* ---------- Testata ---------- */
+.testata {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 16px;
+  background: rgba(28, 20, 16, .88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--bordo);
+}
+.logo {
+  font-family: var(--titoli); font-weight: 800; font-size: 1.5rem;
+  color: var(--zafferano); text-decoration: none; margin: 0;
+  letter-spacing: -.02em;
+}
+.testata nav { display: flex; gap: 20px; }
+.testata nav a { text-decoration: none; font-weight: 600; color: var(--testo-tenue); }
+.testata nav a:hover { color: var(--testo); }
+/* Su telefono i link in alto sono doppioni della barra in basso: via. */
+@media (max-width: 699px) { .testata nav { display: none; } }
+
+/* ---------- Apertura ---------- */
+.apertura {
+  max-width: var(--larghezza); margin: 0 auto;
+  padding: 28px 16px 40px;
+  display: grid; gap: 28px; align-items: center;
+}
+.occhiello {
+  margin: 0 0 10px; color: var(--zafferano);
+  font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: .8rem;
+}
+.apertura h1 { font-size: clamp(2.6rem, 11vw, 5.2rem); letter-spacing: -.03em; }
+.apertura h1 span { color: var(--zafferano); display: block; }
+.sottotitolo { color: var(--testo-tenue); font-size: 1.1rem; max-width: 34ch; margin: 18px 0 26px; }
+.apertura-foto { margin: 0; }
+.apertura-foto img {
+  border-radius: var(--raggio);
+  aspect-ratio: 1; object-fit: cover; width: 100%;
+  /* Leggera rotazione: dà l'aria "street food", non da catalogo. */
+  transform: rotate(-2deg);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, .45);
+}
+@media (min-width: 860px) {
+  .apertura { grid-template-columns: 1.1fr 1fr; padding-top: 64px; padding-bottom: 72px; }
+}
+
+/* ---------- Bottoni ---------- */
+.azioni { display: flex; flex-wrap: wrap; gap: 12px; }
+.bottone {
+  display: inline-flex; align-items: center; justify-content: center;
+  /* 48px di altezza minima: il bersaglio comodo per un pollice. */
+  min-height: 48px; padding: 0 22px;
+  border-radius: 999px; border: 2px solid var(--testo);
+  font-weight: 700; text-decoration: none;
+  transition: transform .15s ease;
+}
+.bottone:hover { transform: translateY(-2px); }
+.bottone.primario { background: var(--zafferano); border-color: var(--zafferano); color: var(--fondo); }
+
+/* ---------- Sezioni ---------- */
+.sezione { max-width: var(--larghezza); margin: 0 auto; padding: 48px 16px; }
+.nota-sezione { color: var(--testo-tenue); margin: 0 0 28px; }
+
+/* ---------- Menu ---------- */
+.menu-griglia { display: grid; gap: 20px; }
+/* align-items: start → ogni riquadro alto quanto il suo contenuto, niente vuoti. */
+@media (min-width: 760px) { .menu-griglia { grid-template-columns: 1fr 1fr; align-items: start; } }
+.categoria {
+  background: var(--fondo-2); border: 1px solid var(--bordo);
+  border-radius: var(--raggio); padding: 22px; overflow: hidden;
+}
+.foto-cat {
+  /* La foto esce fino ai bordi del riquadro: margini negativi = padding. */
+  margin: -22px -22px 18px; width: calc(100% + 44px); max-width: none;
+  aspect-ratio: 16 / 9; object-fit: cover;
+}
+.categoria h3 { font-size: 1.7rem; color: var(--zafferano); }
+.nota-cat { color: var(--testo-tenue); font-size: .92rem; margin: 6px 0 0; }
+.categoria ul { list-style: none; margin: 14px 0 0; padding: 0; }
+.piatto {
+  display: grid; grid-template-columns: 1fr auto; column-gap: 12px;
+  padding: 11px 0; border-top: 1px dashed var(--bordo);
+}
+.piatto .nome { font-weight: 600; }
+.piatto .prezzo { font-weight: 800; font-variant-numeric: tabular-nums; }
+.piatto .prezzo::before { content: "€ "; font-weight: 600; color: var(--testo-tenue); }
+.piatto .prezzo-menu {
+  grid-column: 1 / -1; font-size: .85rem; color: var(--testo-tenue);
+}
+
+/* ---------- Galleria ---------- */
+.galleria { display: grid; gap: 12px; grid-template-columns: repeat(3, 1fr); padding-top: 8px; padding-bottom: 8px; }
+.galleria img { border-radius: 12px; aspect-ratio: 1; object-fit: cover; }
+
+/* ---------- Recensioni ---------- */
+.recensioni-griglia { display: grid; gap: 16px; }
+@media (min-width: 760px) { .recensioni-griglia { grid-template-columns: repeat(3, 1fr); } }
+blockquote {
+  margin: 0; padding: 22px; border-radius: var(--raggio);
+  background: var(--fondo-2); border-left: 4px solid var(--zafferano);
+}
+blockquote p { margin: 0 0 10px; font-size: 1.05rem; }
+cite { color: var(--testo-tenue); font-style: normal; font-weight: 600; }
+
+/* ---------- Orari e dove ---------- */
+.info { display: grid; gap: 20px; }
+@media (min-width: 760px) { .info { grid-template-columns: 1fr 1fr; } }
+.riquadro { background: var(--fondo-2); border: 1px solid var(--bordo); border-radius: var(--raggio); padding: 24px; }
+.orari { width: 100%; border-collapse: collapse; }
+.orari th, .orari td { padding: 9px 0; border-top: 1px dashed var(--bordo); text-align: left; }
+.orari td { text-align: right; font-variant-numeric: tabular-nums; }
+address { font-style: normal; font-size: 1.15rem; margin-bottom: 20px; }
+.servizi { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.servizi li {
+  border: 1px solid var(--bordo); border-radius: 999px; padding: 4px 12px;
+  font-size: .9rem; color: var(--testo-tenue);
+}
+.servizi li::before { content: "✓ "; color: var(--zafferano); }
+
+/* ---------- Ordina ---------- */
+.ordina { text-align: center; }
+.ordina .azioni { justify-content: center; }
+.ordina p { color: var(--testo-tenue); margin: 0 0 24px; }
+
+/* ---------- Piede ---------- */
+.piede {
+  text-align: center; padding: 40px 16px; color: var(--testo-tenue);
+  border-top: 1px solid var(--bordo); font-size: .92rem;
+}
+.piede p { margin: 4px 0; }
+
+/* ---------- Barra fissa (solo telefono) ---------- */
+.barra-mobile {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+  display: grid; grid-template-columns: 1fr 1fr 1.2fr;
+  background: var(--fondo-2); border-top: 1px solid var(--bordo);
+  /* Rispetta la "tacca" in basso degli iPhone. */
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.barra-mobile a {
+  min-height: 56px; display: flex; align-items: center; justify-content: center;
+  font-weight: 700; text-decoration: none;
+}
+.barra-mobile .evidenza { background: var(--zafferano); color: var(--fondo); }
+@media (min-width: 700px) {
+  .barra-mobile { display: none; }
+  body { padding-bottom: 0; }
+}
+
+/* ---------- Segnaposti da completare ----------
+   Tratteggio rosso ben visibile: impossibile pubblicare per sbaglio un
+   "--:--" senza accorgersene. Si tolgono insieme ai dati veri. */
+.da-completare, .da-completare-blocco {
+  outline: 2px dashed var(--rosso); outline-offset: 4px; border-radius: 6px;
+}
+.da-completare-blocco::before {
+  content: "DA COMPLETARE"; display: block; margin-bottom: 8px;
+  color: var(--rosso); font: 800 .75rem/1 system-ui; letter-spacing: .12em;
+}
+
+/* Chi ha chiesto meno animazioni al sistema non le riceve. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .bottone { transition: none; }
+}
