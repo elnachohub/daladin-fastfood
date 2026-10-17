@@ -50,3 +50,7 @@ e lì conta la **scheda Google Business**. In ordine di impatto:
 ## Carne e surgelati
 Pollo e manzo: macellaio a km 0 (confermato dall'utente). Surgelati segnati con `*` nel menu:
 patatine e kofte. **Da confermare** se anche nuggets, onion rings, mozzarella sticks lo sono.
+
+## Anteprima online (bozza)
+GitHub Pages, solo per mostrarlo al proprietario. È in **noindex** (`<meta name="robots">` in
+`index.html` + `robots.txt`): quando si pubblica davvero, togliere entrambi.

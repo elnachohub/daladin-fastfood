@@ -1,0 +1,3 @@
+# Bozza: non indicizzare finché il proprietario non approva.
+User-agent: *
+Disallow: /
