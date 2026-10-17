@@ -254,3 +254,12 @@ address { font-style: normal; font-size: 1.15rem; margin-bottom: 20px; }
 }
 .carne h2 { color: var(--zafferano); }
 .carne p { font-size: 1.1rem; max-width: 60ch; margin: 0; }
+
+/* ---------- Prezzo "Menù" sotto il prezzo ----------
+   Due colonne: a sinistra nome e descrizione, a destra prezzo e prezzo
+   Menù uno sotto l'altro. Così l'occhio scorre i prezzi in verticale e
+   confronta subito singolo/Menù. Sovrascrive le regole più sopra. */
+.piatto .descr { grid-column: 1; grid-row: 2; }
+.piatto .prezzo-menu {
+  grid-column: 2; grid-row: 2; text-align: right; white-space: nowrap;
+}
