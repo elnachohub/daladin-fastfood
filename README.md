@@ -33,3 +33,20 @@ poi apri http://localhost:8040
 ## Se cambiano gli orari
 Vanno aggiornati in **tre** punti di `index.html`: la tabella, lo script "Aperto ora" in fondo e i
 dati per Google (`openingHoursSpecification`) in alto.
+
+## Farsi trovare su Google (dopo la pubblicazione)
+Il sito da solo non basta: per "fast food rovereto" Google mostra prima la **mappa con 3 locali**,
+e lì conta la **scheda Google Business**. In ordine di impatto:
+1. **Categoria principale della scheda**: ora è "Gastronomia" → cambiarla in **"Fast food"**
+   (aggiungere "Ristorante di French tacos"/"Paninoteca" come secondarie). È la leva più forte.
+2. **Collegare il sito alla scheda** ("Aggiungi sito web" oggi è vuoto).
+3. **Recensioni**: continuare a chiederle (QR al banco). Il 5,0 con 37 è già ottimo.
+4. **Foto e post** sulla scheda ogni tanto (piatti, novità).
+5. **Stessi dati ovunque**: nome, indirizzo, telefono identici su Google, Deliveroo, Glovo, TripAdvisor.
+6. **Dominio** (es. daladin-rovereto.it) + **Google Search Console** + sitemap.
+   Quando c'è il dominio: aggiungere `"url"` nei dati strutturati e `<link rel="canonical">`.
+7. **TripAdvisor**: creare/rivendicare la scheda, spesso è tra i primi risultati.
+
+## Carne e surgelati
+Pollo e manzo: macellaio a km 0 (confermato dall'utente). Surgelati segnati con `*` nel menu:
+patatine e kofte. **Da confermare** se anche nuggets, onion rings, mozzarella sticks lo sono.

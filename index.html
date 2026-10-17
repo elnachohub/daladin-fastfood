@@ -6,8 +6,8 @@
   <!-- Titolo e descrizione: sono le due righe che Google mostra nei risultati.
        "Rovereto" e "fast food" ci devono stare perché sono le parole che la
        gente scrive davvero quando cerca dove mangiare. -->
-  <title>D'Aladin Fast Food · French Tacos a Rovereto</title>
-  <meta name="description" content="D'Aladin, fast food in Via Santa Maria 36 a Rovereto: French tacos, panini, insalate e fritti. Sul posto, da asporto o a domicilio. Menu e prezzi.">
+  <title>D'Aladin Fast Food Rovereto · French Tacos e panini con carne km 0</title>
+  <meta name="description" content="D'Aladin, fast food in Via Santa Maria 36 a Rovereto: French tacos e panini con pollo e manzo del macellaio a km 0. Sul posto, da asporto o a domicilio. Menu, prezzi e orari.">
   <meta name="theme-color" content="#1c1410">
 
   <!-- Un solo font esterno, per i titoli. Il testo normale usa il font del
@@ -36,6 +36,8 @@
       "addressRegion": "TN",
       "addressCountry": "IT"
     },
+    "description": "Fast food a Rovereto: French tacos, panini e insalate con pollo e manzo del macellaio a km 0.",
+    "sameAs": ["https://deliveroo.it/it/menu/trento/rovereto-centro/daladin-fast-food-via-s-maria-36"],
     "servesCuisine": ["French tacos", "Panini", "Insalate", "Fritti"],
     "priceRange": "€",
     "hasMenu": "#menu",
@@ -74,9 +76,10 @@
              Parte vuoto: se lo script non gira, semplicemente non compare. -->
         <p class="stato" id="stato" hidden></p>
         <h1>Il French Tacos <span>di Rovereto.</span></h1>
-        <!-- "Carne preparata da loro" viene dalle recensioni Google: farlo
-             confermare al proprietario, e se vuole aggiungere una riga sua. -->
-        <p class="sottotitolo">French tacos, panini e fritti, con pollo, manzo e salsiccia preparati da loro. In Via Santa Maria 36, nel centro di Rovereto.</p>
+        <!-- "Macellaio a km 0": confermato dall'utente (17/10/2026). Se il
+             proprietario vuole, citare il nome della macelleria: rende la
+             frase verificabile e piace sia ai clienti sia a Google. -->
+        <p class="sottotitolo">French tacos, panini e fritti con pollo e manzo del macellaio, a km 0. In Via Santa Maria 36, nel centro di Rovereto.</p>
         <div class="azioni">
           <a class="bottone primario" href="#menu">Guarda il menu</a>
           <a class="bottone" href="tel:+390464665020">Chiama 0464 665020</a>
@@ -110,12 +113,12 @@
       <div class="menu-griglia">
         <article class="categoria">
           <h3>French Tacos</h3>
-          <p class="nota-cat">Con patatine, insalata, pomodoro, formaggio e salsa a scelta.</p>
+          <p class="nota-cat">Con patatine<span class="surg" aria-label="prodotto surgelato">*</span>, insalata, pomodoro, formaggio e salsa a scelta.</p>
           <ul>
             <li class="piatto"><span class="nome">Pollo</span><span class="prezzo">6,50</span><span class="descr">Pollo alla griglia</span><span class="prezzo-menu">Menù 9,00</span></li>
             <li class="piatto"><span class="nome">Manzo</span><span class="prezzo">6,50</span><span class="descr">Manzo alla griglia</span><span class="prezzo-menu">Menù 9,00</span></li>
             <li class="piatto"><span class="nome">Tenders</span><span class="prezzo">6,50</span><span class="descr">Tenders di pollo fritti</span><span class="prezzo-menu">Menù 9,00</span></li>
-            <li class="piatto"><span class="nome">Kofte (Cevapcici)</span><span class="prezzo">6,50</span><span class="descr">Kofte Cevapcici</span><span class="prezzo-menu">Menù 9,00</span></li>
+            <li class="piatto"><span class="nome">Kofte (Cevapcici)<span class="surg" aria-label="prodotto surgelato">*</span></span><span class="prezzo">6,50</span><span class="descr">Kofte Cevapcici</span><span class="prezzo-menu">Menù 9,00</span></li>
             <li class="piatto"><span class="nome">Vegetariano <span class="veg" title="Vegetariano">vegetariano</span></span><span class="prezzo">6,50</span><span class="descr">Falafel e verdure grigliate</span><span class="prezzo-menu">Menù 9,00</span></li>
           </ul>
         </article>
@@ -128,7 +131,7 @@
             <li class="piatto"><span class="nome">Pollo</span><span class="prezzo">6,00</span><span class="descr">Pollo alla griglia</span><span class="prezzo-menu">Menù 8,50</span></li>
             <li class="piatto"><span class="nome">Manzo</span><span class="prezzo">6,00</span><span class="descr">Manzo alla griglia</span><span class="prezzo-menu">Menù 8,50</span></li>
             <li class="piatto"><span class="nome">Salsicce</span><span class="prezzo">6,00</span><span class="descr">Salsicce alla griglia</span><span class="prezzo-menu">Menù 8,50</span></li>
-            <li class="piatto"><span class="nome">Kofte (Cevapcici)</span><span class="prezzo">6,00</span><span class="descr">Kofte Cevapcici</span><span class="prezzo-menu">Menù 8,50</span></li>
+            <li class="piatto"><span class="nome">Kofte (Cevapcici)<span class="surg" aria-label="prodotto surgelato">*</span></span><span class="prezzo">6,00</span><span class="descr">Kofte Cevapcici</span><span class="prezzo-menu">Menù 8,50</span></li>
             <li class="piatto"><span class="nome">Vegetariano <span class="veg" title="Vegetariano">vegetariano</span></span><span class="prezzo">6,00</span><span class="descr">Falafel e verdure grigliate</span><span class="prezzo-menu">Menù 8,50</span></li>
           </ul>
         </article>
@@ -156,8 +159,8 @@
         <article class="categoria">
           <h3>Extra</h3>
           <ul>
-            <li class="piatto"><span class="nome">Patatine piccole</span><span class="prezzo">2,50</span></li>
-            <li class="piatto"><span class="nome">Patatine grandi</span><span class="prezzo">3,50</span></li>
+            <li class="piatto"><span class="nome">Patatine piccole<span class="surg" aria-label="prodotto surgelato">*</span></span><span class="prezzo">2,50</span></li>
+            <li class="piatto"><span class="nome">Patatine grandi<span class="surg" aria-label="prodotto surgelato">*</span></span><span class="prezzo">3,50</span></li>
             <li class="piatto"><span class="nome">Onion Rings · 6 pz</span><span class="prezzo">3,50</span></li>
             <li class="piatto"><span class="nome">Nuggets · 6 pz</span><span class="prezzo">4,50</span></li>
             <li class="piatto"><span class="nome">Mozzarella Sticks · 6 pz</span><span class="prezzo">4,50</span></li>
@@ -183,6 +186,20 @@
           </ul>
         </article>
       </div>
+      <!-- Legge: nei locali i prodotti surgelati vanno segnalati nel menu,
+           di solito con un asterisco. Elenco dato dall'utente ("patatine,
+           kofte"): DA CONFERMARE col proprietario se anche nuggets, onion
+           rings, mozzarella sticks o altro sono surgelati, e aggiungere lo
+           stesso <span class="surg"> a quei piatti. -->
+      <p class="nota-surgelati"><span class="surg">*</span> Prodotto surgelato. Pollo e manzo invece arrivano freschi dal macellaio.</p>
+    </section>
+
+    <!-- CARNE: il vero punto di forza, detto in modo onesto. È anche il
+         testo che fa capire a Google (e a chi legge) perché scegliere questo
+         fast food e non un altro a Rovereto. -->
+    <section class="sezione carne">
+      <h2>Carne fresca, dal macellaio</h2>
+      <p>Nel nostro fast food a Rovereto pollo e manzo li prendiamo dal macellaio, a km 0, e li cuociamo alla griglia. Non nascondiamo niente: patatine e kofte sono surgelati, e nel menu li trovi segnati con l'asterisco.</p>
     </section>
 
     <!-- FOTO: tre scatti bastano. Più foto = sito più lento, e per un fast
