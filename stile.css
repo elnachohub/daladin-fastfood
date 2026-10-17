@@ -229,3 +229,16 @@ address { font-style: normal; font-size: 1.15rem; margin-bottom: 20px; }
 .orari td { line-height: 1.5; }
 .recensioni .bottone { margin-top: 24px; }
 .avviso-prezzi { color: var(--rosso); font-weight: 600; margin-bottom: 20px; padding: 8px 0; }
+
+/* ---------- Dettagli del menu ---------- */
+.piatto .descr { grid-column: 1 / -1; font-size: .88rem; color: var(--testo-tenue); }
+.piatto .prezzo-menu { color: var(--zafferano); opacity: .85; }
+.veg {
+  display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px;
+  background: rgba(80, 180, 100, .16); color: #7fd894;
+  font-size: .72rem; font-weight: 700; vertical-align: 2px;
+}
+.salse-lista { display: flex; flex-wrap: wrap; gap: 8px; }
+.salse-lista li {
+  border: 1px solid var(--bordo); border-radius: 999px; padding: 5px 14px; font-weight: 600;
+}

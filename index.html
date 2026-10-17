@@ -36,7 +36,7 @@
       "addressRegion": "TN",
       "addressCountry": "IT"
     },
-    "servesCuisine": ["French tacos", "Panini", "Fritti"],
+    "servesCuisine": ["French tacos", "Panini", "Insalate", "Fritti"],
     "priceRange": "€",
     "hasMenu": "#menu",
     "telephone": "+39 0464 665020",
@@ -98,29 +98,25 @@
 
     <!-- MENU: è il motivo per cui la gente apre il sito, quindi è testo vero
          (Google lo legge, si ingrandisce, si legge al sole) e non un'immagine.
-         Fonte: listino Deliveroo del 17/10/2026. ATTENZIONE: i prezzi delle app
-         di consegna spesso sono più alti di quelli al banco → farli confermare
-         al proprietario prima di pubblicare. Da confermare anche cosa include
-         la versione "Menù" (si presume patatine + bibita).
+         Fonte: i 4 cartelloni del banco pubblicati nella scheda Google
+         (17/10/2026) → sono i prezzi VERI, non quelli gonfiati delle app.
+         Il cartellone non dice cosa include il "Menù": dalle immagini sembra
+         patatine + bibita, ma va confermato prima di scriverlo.
          Per aggiungere un piatto copia una riga <li class="piatto">. -->
     <section id="menu" class="sezione">
-      <!-- I prezzi qui sotto sono quelli di Deliveroo, più alti del banco. Su
-           Google non c'è un listino: servono quelli veri dal proprietario
-           (basta una foto del cartellone). Poi togliere questa classe. -->
-      <div class="da-completare-blocco avviso-prezzi">Prezzi provvisori presi da Deliveroo: vanno sostituiti con quelli del banco.</div>
       <h2>Il menu</h2>
-      <p class="nota-sezione">Prezzi in euro. Ogni piatto c'è anche in versione <strong>Menù</strong>. Chiedi pure per allergeni.</p>
+      <p class="nota-sezione">Prezzi al banco, in euro. Quasi tutto c'è anche in versione <strong>Menù</strong>. Chiedi pure per allergeni.</p>
 
       <div class="menu-griglia">
         <article class="categoria">
           <h3>French Tacos</h3>
           <p class="nota-cat">Con patatine, insalata, pomodoro, formaggio e salsa a scelta.</p>
           <ul>
-            <li class="piatto"><span class="nome">Pollo</span><span class="prezzo">8,50</span><span class="prezzo-menu" title="Prezzo in versione Menù">Menù 11,00</span></li>
-            <li class="piatto"><span class="nome">Manzo</span><span class="prezzo">8,50</span><span class="prezzo-menu" title="Prezzo in versione Menù">Menù 11,00</span></li>
-            <li class="piatto"><span class="nome">Kofte (Cevapcici)</span><span class="prezzo">8,50</span><span class="prezzo-menu" title="Prezzo in versione Menù">Menù 11,00</span></li>
-            <li class="piatto"><span class="nome">Tenders</span><span class="prezzo">8,50</span><span class="prezzo-menu" title="Prezzo in versione Menù">Menù 11,00</span></li>
-            <li class="piatto"><span class="nome">Vegetariano</span><span class="prezzo">8,50</span><span class="prezzo-menu" title="Prezzo in versione Menù">Menù 11,00</span></li>
+            <li class="piatto"><span class="nome">Pollo</span><span class="prezzo">6,50</span><span class="descr">Pollo alla griglia</span><span class="prezzo-menu">Menù 9,00</span></li>
+            <li class="piatto"><span class="nome">Manzo</span><span class="prezzo">6,50</span><span class="descr">Manzo alla griglia</span><span class="prezzo-menu">Menù 9,00</span></li>
+            <li class="piatto"><span class="nome">Tenders</span><span class="prezzo">6,50</span><span class="descr">Tenders di pollo fritti</span><span class="prezzo-menu">Menù 9,00</span></li>
+            <li class="piatto"><span class="nome">Kofte (Cevapcici)</span><span class="prezzo">6,50</span><span class="descr">Kofte Cevapcici</span><span class="prezzo-menu">Menù 9,00</span></li>
+            <li class="piatto"><span class="nome">Vegetariano <span class="veg" title="Vegetariano">vegetariano</span></span><span class="prezzo">6,50</span><span class="descr">Falafel e verdure grigliate</span><span class="prezzo-menu">Menù 9,00</span></li>
           </ul>
         </article>
 
@@ -129,46 +125,61 @@
           <h3>Panini</h3>
           <p class="nota-cat">Con insalata mista, pomodori, cipolle, cetriolini e salsa a scelta.</p>
           <ul>
-            <li class="piatto"><span class="nome">Pollo</span><span class="prezzo">8,00</span><span class="prezzo-menu" title="Prezzo in versione Menù">Menù 10,50</span></li>
-            <li class="piatto"><span class="nome">Manzo</span><span class="prezzo">8,00</span><span class="prezzo-menu" title="Prezzo in versione Menù">Menù 10,50</span></li>
-            <li class="piatto"><span class="nome">Kofte (Cevapcici)</span><span class="prezzo">8,00</span><span class="prezzo-menu" title="Prezzo in versione Menù">Menù 10,50</span></li>
-            <li class="piatto"><span class="nome">Salsiccia</span><span class="prezzo">8,00</span><span class="prezzo-menu" title="Prezzo in versione Menù">Menù 10,50</span></li>
-            <li class="piatto"><span class="nome">Vegetariano</span><span class="prezzo">8,00</span><span class="prezzo-menu" title="Prezzo in versione Menù">Menù 10,50</span></li>
+            <li class="piatto"><span class="nome">Pollo</span><span class="prezzo">6,00</span><span class="descr">Pollo alla griglia</span><span class="prezzo-menu">Menù 8,50</span></li>
+            <li class="piatto"><span class="nome">Manzo</span><span class="prezzo">6,00</span><span class="descr">Manzo alla griglia</span><span class="prezzo-menu">Menù 8,50</span></li>
+            <li class="piatto"><span class="nome">Salsicce</span><span class="prezzo">6,00</span><span class="descr">Salsicce alla griglia</span><span class="prezzo-menu">Menù 8,50</span></li>
+            <li class="piatto"><span class="nome">Kofte (Cevapcici)</span><span class="prezzo">6,00</span><span class="descr">Kofte Cevapcici</span><span class="prezzo-menu">Menù 8,50</span></li>
+            <li class="piatto"><span class="nome">Vegetariano <span class="veg" title="Vegetariano">vegetariano</span></span><span class="prezzo">6,00</span><span class="descr">Falafel e verdure grigliate</span><span class="prezzo-menu">Menù 8,50</span></li>
           </ul>
         </article>
 
         <article class="categoria">
           <img class="foto-cat" src="img/provvisorie/insalata-pollo.jpg" alt="Insalata con pollo croccante" width="900" height="900" loading="lazy">
           <h3>Insalate</h3>
+          <p class="nota-cat">A scelta: pollo, manzo, salsicce o merguez.</p>
           <ul>
-            <li class="piatto"><span class="nome">Pollo</span><span class="prezzo">10,00</span><span class="prezzo-menu" title="Prezzo in versione Menù">Menù 12,50</span></li>
-            <li class="piatto"><span class="nome">Manzo</span><span class="prezzo">10,00</span><span class="prezzo-menu" title="Prezzo in versione Menù">Menù 10,50</span></li>
-            <li class="piatto"><span class="nome">Salsiccia</span><span class="prezzo">10,00</span><span class="prezzo-menu" title="Prezzo in versione Menù">Menù 10,50</span></li>
-            <li class="piatto"><span class="nome">Merguez</span><span class="prezzo">10,00</span><span class="prezzo-menu" title="Prezzo in versione Menù">Menù 10,50</span></li>
+            <li class="piatto"><span class="nome">Insalata</span><span class="prezzo">8,00</span><span class="prezzo-menu">Menù 10,50</span></li>
           </ul>
         </article>
 
         <article class="categoria">
-          <img class="foto-cat" src="img/provvisorie/mozzarella-sticks.jpg" alt="Mozzarella sticks" width="900" height="900" loading="lazy">
+          <img class="foto-cat" src="img/provvisorie/crispy-tenders.jpg" alt="Crispy tenders con patatine" width="900" height="900" loading="lazy">
           <h3>Fritti</h3>
           <ul>
-            <li class="piatto"><span class="nome">Crispy Tenders · 4 pz</span><span class="prezzo">7,00</span><span class="prezzo-menu" title="Prezzo in versione Menù">Menù 9,50</span></li>
-            <li class="piatto"><span class="nome">Crispy Tenders · 8 pz</span><span class="prezzo">11,00</span></li>
-            <li class="piatto"><span class="nome">Nuggets · 6 pz</span><span class="prezzo">5,50</span></li>
-            <li class="piatto"><span class="nome">Mozzarella Sticks · 6 pz</span><span class="prezzo">5,50</span></li>
-            <li class="piatto"><span class="nome">Onion Rings · 6 pz</span><span class="prezzo">4,50</span></li>
-            <li class="piatto"><span class="nome">Patatine piccole</span><span class="prezzo">3,50</span></li>
-            <li class="piatto"><span class="nome">Patatine grandi</span><span class="prezzo">4,50</span></li>
+            <li class="piatto"><span class="nome">Crispy Tenders · 4 pz</span><span class="prezzo">5,00</span><span class="prezzo-menu">Menù 7,50</span></li>
+            <li class="piatto"><span class="nome">Crispy Tenders · 8 pz</span><span class="prezzo">9,00</span></li>
+            <li class="piatto"><span class="nome">Crispy cosce di pollo · 4 pz</span><span class="prezzo">6,00</span><span class="prezzo-menu">Menù 8,50</span></li>
+            <li class="piatto"><span class="nome">Crispy cosce di pollo · 8 pz</span><span class="prezzo">10,00</span></li>
+          </ul>
+        </article>
+
+        <article class="categoria">
+          <h3>Extra</h3>
+          <ul>
+            <li class="piatto"><span class="nome">Patatine piccole</span><span class="prezzo">2,50</span></li>
+            <li class="piatto"><span class="nome">Patatine grandi</span><span class="prezzo">3,50</span></li>
+            <li class="piatto"><span class="nome">Onion Rings · 6 pz</span><span class="prezzo">3,50</span></li>
+            <li class="piatto"><span class="nome">Nuggets · 6 pz</span><span class="prezzo">4,50</span></li>
+            <li class="piatto"><span class="nome">Mozzarella Sticks · 6 pz</span><span class="prezzo">4,50</span></li>
           </ul>
         </article>
 
         <article class="categoria">
           <h3>Da bere</h3>
-          <p class="nota-cat">Lattine 33 cl.</p>
           <ul>
-            <li class="piatto"><span class="nome">Coca-Cola · Coca-Cola Zero</span><span class="prezzo">2,00</span></li>
-            <li class="piatto"><span class="nome">Fanta · Sprite</span><span class="prezzo">2,00</span></li>
-            <li class="piatto"><span class="nome">Estathé limone · pesca</span><span class="prezzo">2,00</span></li>
+            <li class="piatto"><span class="nome">Lattine: Coca-Cola, Coca-Cola Zero, Fanta, Sprite, Estathé</span><span class="prezzo">2,00</span></li>
+            <li class="piatto"><span class="nome">Acqua</span><span class="prezzo">2,00</span></li>
+          </ul>
+        </article>
+
+        <!-- Le salse sono un motivo per tornare: tante e diverse, vale la
+             pena mostrarle tutte. Nessun prezzo: nei tacos e nei panini sono incluse. -->
+        <article class="categoria salse">
+          <h3>Salsa a scelta</h3>
+          <p class="nota-cat">Inclusa in French tacos e panini.</p>
+          <ul class="salse-lista">
+            <li>Algerina</li><li>Samurai</li><li>Maionese</li><li>Harissa</li>
+            <li>BBQ</li><li>Ketchup</li><li>Andalouse</li><li>Formager</li>
           </ul>
         </article>
       </div>

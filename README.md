@@ -18,11 +18,11 @@ poi apri http://localhost:8040
 ## Fonti dei dati
 - Scheda Google Maps (17/10/2026): indirizzo, telefono 0464 665020, orari, voto 5,0 (37), 3 recensioni.
   Link: https://www.google.com/maps?cid=6748671557707366770
-- Menu: listino Deliveroo (17/10/2026). **Prezzi provvisori**: Deliveroo li gonfia e su Google
-  non c'è un listino.
+- Menu e prezzi: i 4 cartelloni del banco nella scheda Google, categoria "Menu" (17/10/2026).
+  Sono i prezzi veri: quelli di Deliveroo sono più alti di circa 2 € a piatto, non usarli.
 
 ## Prima di pubblicare (cercare "DA COMPLETARE" nel codice)
-1. **Prezzi veri del banco**: basta una foto del cartellone. Confermare cosa include il "Menù".
+1. **Cosa include il "Menù"**: il cartellone non lo dice (dalle immagini: patatine + bibita?).
 2. **P. IVA** nel piede (obbligatoria per un'attività in Italia) e Instagram se c'è.
 3. **Link Glovo** diretto alla pagina del locale.
 4. **Foto**: quelle in `img/provvisorie/` vengono da Deliveroo. Servono gli originali e il permesso
