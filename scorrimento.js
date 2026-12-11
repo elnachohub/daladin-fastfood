@@ -5,10 +5,13 @@
       niente immagini da scaricare) che segue lo scorrimento della pagina:
       in cima c'è solo la piadina; scendendo arrivano carne, patatine,
       insalata e pomodoro, formaggio e salsa; poi la piadina si chiude a
-      pacchetto e va sulla piastra. È pronto proprio quando arrivi a
-      "Ordina", e lì diventa il bottone "Ordina il tuo".
+      pacchetto e va sulla piastra. È pronto quando hai visto tutto il menu
+      (pochi arrivano in fondo alla pagina, e chi ha appena letto il menu è
+      pronto a ordinare): lì diventa il bottone "Ordina il tuo".
       Segue lo scorrimento, non un timer: se torni su, si disfa.
       Su telefono è un tondino nella testata; da 1200px in su sta di fianco.
+      Per farsi notare: alone dorato, fumetti a ogni passo ("Dentro le
+      patatine!") e, quando è pronto, una faccina che sorride e sbatte gli occhi.
    2. LE SEZIONI COMPAIONO con una leggera salita quando entrano nello schermo.
 
    Chi ha chiesto al telefono meno animazioni vede gli ingredienti comparire
@@ -45,8 +48,9 @@
 
   /* ================= 1. Il French Tacos ================= */
   var box = document.getElementById('tacos');
-  var ordina = document.getElementById('ordina');
-  if (!box || !ordina || !window.requestAnimationFrame) return;
+  // Il tacos è pronto quando la fine del menu entra nello schermo.
+  var menu = document.getElementById('menu');
+  if (!box || !menu || !window.requestAnimationFrame) return;
 
   /* ---------- Attrezzi ---------- */
   // Numeri "a caso" ma sempre uguali: il tacos è identico a ogni visita.
@@ -68,7 +72,7 @@
   function atterra(t) { var c = 1.70158; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); }
   function n2(x) { return Math.round(x * 100) / 100; }
 
-  /* ---------- Tempi: a che punto dello scorrimento (0 = in cima, 1 = "Ordina") ---------- */
+  /* ---------- Tempi: a che punto dello scorrimento (0 = in cima, 1 = fine del menu) ---------- */
   var T = {
     carne: [0.05, 0.2], patatine: [0.2, 0.34], verdure: [0.34, 0.48],
     formaggio: [0.48, 0.6], salsa: [0.6, 0.7],
@@ -173,6 +177,13 @@
         '<g id="tg-l-sx"><g clip-path="url(#tg-c-sx)"><use href="#tg-f1"/><path d="' + BOTTE + '" ' + BUIO + '/></g></g>' +
         '<g id="tg-l-dx"><g clip-path="url(#tg-c-dx)"><use href="#tg-f1"/><path d="' + BOTTE + '" ' + BUIO + '/></g></g>' +
         '<g id="tg-piastra" opacity="0"><rect id="tg-tostato" x="-50" y="-50" width="100" height="100" fill="#b06a2c" opacity="0"/>' + righe + '</g>' +
+        // La faccina del tacos pronto: guance, occhi (sbattono, vedi CSS) e sorriso.
+        '<g id="tg-faccia" opacity="0">' +
+          '<ellipse cx="-25" cy="9" rx="6.5" ry="3.8" fill="#ef7a52" opacity=".6"/><ellipse cx="25" cy="9" rx="6.5" ry="3.8" fill="#ef7a52" opacity=".6"/>' +
+          '<g class="tg-occhi"><ellipse cx="-13" cy="-5" rx="4.4" ry="5.6" fill="#3a1d0a"/><ellipse cx="13" cy="-5" rx="4.4" ry="5.6" fill="#3a1d0a"/>' +
+            '<circle cx="-11.5" cy="-7.2" r="1.6" fill="#fff"/><circle cx="14.5" cy="-7.2" r="1.6" fill="#fff"/></g>' +
+          '<path d="M-9 6Q0 15.5 9 6" fill="none" stroke="#3a1d0a" stroke-width="3.2" stroke-linecap="round"/>' +
+        '</g>' +
       '</g></g>' +
       '<g class="tg-vapore"><path d="M-18-74c-6-6 6-12 0-18s6-12 0-18"/><path d="M0-78c-6-6 6-12 0-18s6-12 0-18"/><path d="M18-74c-6-6 6-12 0-18s6-12 0-18"/></g>' +
     '</svg>';
@@ -210,6 +221,7 @@
   };
   Object.keys(lembi).forEach(function (k) { lembi[k].buio = lembi[k].el.querySelector('.tg-buio'); lembi[k].t = -1; });
   var tutto = quale('#tg-tutto'), fine = quale('#tg-fine'), piastra = quale('#tg-piastra'), tostato = quale('#tg-tostato');
+  var faccia = quale('#tg-faccia');
   var segni = [].slice.call(svg.querySelectorAll('.tg-riga')).map(function (r) {
     var L = 170;
     try { L = r.getTotalLength() || L; } catch (e) { /* resta la stima */ }
@@ -219,6 +231,27 @@
 
   var testoNum = box.querySelector('.tacos-num'), testoPasso = box.querySelector('.tacos-passo');
   var pronto = box.querySelector('.tacos-pronto');
+  var grande = window.matchMedia('(min-width: 1200px)');
+
+  /* ---------- Fumetti: il tacos racconta cosa sta succedendo ---------- */
+  var BATTUTE = ['Scorri: lo preparo io!', 'Prima la carne!', 'Dentro le patatine!', 'Insalata e pomodoro!',
+    'Formaggio fuso!', 'Un filo di salsa!', 'Si chiude…', 'Sulla piastra!', 'Pronto! 😋'];
+  var nuvola = document.createElement('p');
+  nuvola.className = 'tacos-fumetto';
+  nuvola.setAttribute('aria-hidden', 'true');
+  box.appendChild(nuvola);
+  function fumetto(testo, durata) {
+    nuvola.textContent = testo;
+    nuvola.style.animationDuration = (durata || 2.2) + 's';
+    nuvola.classList.remove('via');
+    void nuvola.offsetWidth; // riparte anche se il fumetto di prima è ancora a metà
+    nuvola.classList.add('via');
+  }
+  function saltello() {
+    box.classList.remove('rimbalzo');
+    void box.offsetWidth; // riparte l'animazione anche se era già in corso
+    box.classList.add('rimbalzo');
+  }
 
   /* ---------- Una piega: il lembo si ribalta sulla sua linea ----------
      k va da 1 (aperto) a -1 (chiuso sopra il ripieno). A metà il lembo è di
@@ -237,11 +270,13 @@
 
   /* ---------- Ridisegna per lo scorrimento attuale ---------- */
   var ultimoP = -1, ultimoPasso = -1, chiuso = null;
+  // Il passo più avanti già raccontato: tornando su e giù i fumetti non si ripetono.
+  var raccontato = 0;
 
   function aggiorna() {
     var alto = window.innerHeight;
     var massimo = document.documentElement.scrollHeight - alto;
-    var arrivo = Math.min(ordina.getBoundingClientRect().top + window.scrollY - alto * 0.6, massimo - 2);
+    var arrivo = Math.min(menu.getBoundingClientRect().bottom + window.scrollY - alto * 0.9, massimo - 2);
     var p = arrivo > 0 ? Math.min(1, Math.max(0, window.scrollY / arrivo)) : 1;
     p = Math.round(p * 1000) / 1000;
     if (p === ultimoP) return;
@@ -290,6 +325,7 @@
       var t = prog(tp, i * 0.04, i * 0.04 + 0.45);
       s.el.setAttribute('stroke-dashoffset', n2(s.L * (1 - t)));
     });
+    faccia.setAttribute('opacity', n2(prog(p, 0.96, 1)));
 
     // Scritte e bottone "Ordina il tuo".
     var fatto = p >= 1, passo = 0;
@@ -299,10 +335,20 @@
       ultimoPasso = passo;
       testoNum.textContent = fatto ? 'Fatto' : (passo + 1) + ' di ' + PASSI.length;
       testoPasso.textContent = fatto ? 'Pronto!' : PASSI[passo][1];
+      box.classList.remove('scatto');
+      void box.offsetWidth;
+      box.classList.add('scatto');
+      if (passo > raccontato) {
+        raccontato = passo;
+        // Sul telefono, a tacos pronto parla già il bottone "Pronto! Ordina il tuo".
+        if (!(fatto && !grande.matches)) fumetto(BATTUTE[passo]);
+        saltello();
+      }
     }
-    box.classList.toggle('inizio', p < 0.03);
     box.classList.toggle('fatto', fatto);
     pronto.hidden = !fatto;
+    // Sul telefono fumetto e bottone stanno nello stesso punto: quando è pronto vince il bottone.
+    if (fatto && !grande.matches) nuvola.classList.remove('via');
     box.style.setProperty('--p', p);
   }
 
@@ -316,12 +362,17 @@
   window.addEventListener('resize', chiedi);
   window.addEventListener('load', chiedi);
   aggiorna();
+  // Appena arrivato sul piatto si presenta (solo se sei ancora in cima).
+  setTimeout(function () { if (ultimoP < 0.03) fumetto(BATTUTE[0], 4); }, 1100);
+
+  // Quando è pronto anche il disegno apre l'ordine: sul telefono il bottone
+  // "Ordina il tuo" si vede solo per qualche secondo, poi resta il tondino.
+  box.querySelector('.tacos-disegno').addEventListener('click', function () {
+    if (box.classList.contains('fatto')) pronto.click();
+  });
 
   // Quando aggiungi qualcosa all'ordine, il tacos fa un saltello.
   document.addEventListener('click', function (e) {
-    if (!e.target.closest || !e.target.closest('.aggiungi')) return;
-    box.classList.remove('rimbalzo');
-    void box.offsetWidth; // riparte l'animazione anche se era già in corso
-    box.classList.add('rimbalzo');
+    if (e.target.closest && e.target.closest('.aggiungi')) saltello();
   });
 })();

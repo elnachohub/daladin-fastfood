@@ -25,35 +25,85 @@
    Telefono e tablet: tondino fisso nella testata, a destra (la testata gli
    lascia spazio). Non copre mai il contenuto. */
 .tacos {
-  position: fixed; z-index: 21; top: 5px; right: 12px; width: 56px;
+  position: fixed; z-index: 21; top: 4px; right: 12px; width: 76px;
   pointer-events: none;
 }
+.tacos-disegno { position: relative; }
 .tacos-disegno svg { display: block; width: 100%; height: auto; overflow: visible; }
-.tg-piatto { fill: var(--fondo-2); stroke: rgba(251, 243, 232, .14); stroke-width: 2; }
-.tacos-testo, .tacos-barra, .tacos-aiuto { display: none; }
-@media (max-width: 1199px) { .testata { padding-right: 84px; } }
+/* Alone dorato dietro il piatto: lo stacca dal fondo scuro e "respira". */
+.tacos-disegno::before {
+  content: ""; position: absolute; inset: -16%; z-index: -1; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(245, 165, 36, .5), rgba(245, 165, 36, .14) 62%, transparent);
+  animation: tg-alone 3.2s ease-in-out infinite;
+}
+@keyframes tg-alone { 50% { opacity: .55; transform: scale(.92); } }
+.tg-piatto { fill: var(--fondo-2); stroke: rgba(245, 165, 36, .45); stroke-width: 3; }
+.tacos-testo, .tacos-barra { display: none; }
+@media (max-width: 1199px) {
+  .testata { padding-right: 104px; }
+  .tacos-solo-piccolo { display: inline; margin-right: .3em; }
+}
+@media (min-width: 1200px) { .tacos-solo-piccolo { display: none; } }
+
+/* Fumetto: il tacos dice cosa sta succedendo, poi sparisce da solo.
+   Telefono: sotto il tondino. Da 1200px: sopra il piatto. */
+.tacos-fumetto {
+  position: absolute; z-index: 2; top: calc(100% + 12px); right: 0; margin: 0;
+  padding: 8px 14px; border-radius: 14px;
+  background: var(--testo); color: var(--fondo);
+  font: 800 .9rem/1.2 var(--titoli); white-space: nowrap;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .45);
+  transform-origin: 85% 0;
+  opacity: 0; visibility: hidden; pointer-events: none;
+}
+.tacos-fumetto::after {
+  content: ""; position: absolute; top: -5px; right: 30px;
+  width: 12px; height: 12px; border-radius: 2px; background: inherit; transform: rotate(45deg);
+}
+.tacos-fumetto.via { animation: tg-fumetto 2.2s cubic-bezier(.3, 1.4, .5, 1) both; }
+@keyframes tg-fumetto {
+  0% { opacity: 0; visibility: visible; transform: translateY(-6px) scale(.5); }
+  12%, 84% { opacity: 1; visibility: visible; transform: none; }
+  100% { opacity: 0; visibility: hidden; transform: translateY(-4px) scale(.96); }
+}
 
 /* "Ordina il tuo": compare quando il tacos è pronto. */
 .tacos-pronto { pointer-events: auto; }
 .tacos-pronto[hidden] { display: none; }
+/* Quando è pronto, il disegno stesso apre l'ordine. */
+.tacos.fatto .tacos-disegno { pointer-events: auto; cursor: pointer; }
+/* Telefono e tablet: "Ordina il tuo" appare sotto il tondino per qualche
+   secondo e poi sparisce, così non copre recensioni e orari per il resto
+   della pagina. Il tondino che "respira" resta tappabile. */
 @media (max-width: 1199px) {
   .tacos-pronto {
     position: absolute; top: calc(100% + 8px); right: 0;
     min-height: 0; padding: 7px 14px; font-size: .85rem; white-space: nowrap;
     box-shadow: 0 8px 24px rgba(0, 0, 0, .45);
+    animation: tg-pronto-breve 4.5s ease both;
   }
+}
+@keyframes tg-pronto-breve {
+  0% { opacity: 0; transform: translateY(-6px); }
+  8%, 85% { opacity: 1; transform: none; visibility: visible; }
+  100% { opacity: 0; transform: translateY(-6px); visibility: hidden; }
 }
 
 /* Da 1200px: il tacos sta di fianco al contenuto, grande, col nome del passo.
    Il contenuto si sposta a sinistra solo quanto serve: su schermi molto
-   larghi (da 1700px) c'è già spazio e non si sposta per niente. */
+   larghi (da 1780px) c'è già spazio e non si sposta per niente. */
 @media (min-width: 1200px) {
-  main { padding-right: clamp(0px, 1700px - 100vw, 290px); }
-  .piede { padding-right: calc(16px + clamp(0px, 1700px - 100vw, 290px)); }
+  main { padding-right: clamp(0px, 1780px - 100vw, 330px); }
+  .piede { padding-right: calc(16px + clamp(0px, 1780px - 100vw, 330px)); }
   .tacos {
-    top: 50%; right: max(24px, calc((100vw - 1700px) / 2 + 24px)); width: 250px;
+    top: 52%; right: max(24px, calc((100vw - 1780px) / 2 + 24px)); width: 290px;
     transform: translateY(-50%); text-align: center;
   }
+  .tacos-fumetto {
+    top: auto; bottom: calc(100% + 14px); left: 0; right: 0; width: max-content;
+    margin: 0 auto; font-size: 1.1rem; padding: 10px 18px; transform-origin: 50% 100%;
+  }
+  .tacos-fumetto::after { top: auto; bottom: -5px; right: auto; left: calc(50% - 6px); }
   .tacos-testo { display: block; margin-top: 10px; }
   .tacos-num {
     display: block; color: var(--zafferano); font-weight: 800; font-size: .75rem;
@@ -65,10 +115,12 @@
     border-radius: 99px; background: var(--bordo); overflow: hidden;
   }
   .tacos-barra span { display: block; height: 100%; width: calc(var(--p, 0) * 100%); background: var(--zafferano); }
-  .tacos.inizio .tacos-aiuto { display: block; margin: 10px 0 0; color: var(--testo-tenue); font-size: .88rem; }
   .tacos.fatto .tacos-barra { display: none; }
   .tacos-pronto { margin-top: 14px; }
+  /* Il nome del passo "scatta" quando cambia. */
+  .tacos.scatto .tacos-passo { animation: tg-scatto .45s cubic-bezier(.3, 1.6, .5, 1); }
 }
+@keyframes tg-scatto { from { transform: scale(.7); opacity: 0; } }
 
 /* Arriva sul piatto al caricamento, saltella quando aggiungi qualcosa,
    e quando è pronto fuma e "respira". */
@@ -78,6 +130,13 @@
 @keyframes tg-rimbalzo { 40% { transform: scale(1.15) rotate(5deg); } }
 .tacos.fatto .tacos-disegno { animation: tg-respira 1.8s ease-in-out infinite; }
 @keyframes tg-respira { 50% { transform: scale(1.05); } }
+
+/* La faccina del tacos pronto sbatte gli occhi ogni tanto. */
+.tacos.fatto .tg-occhi {
+  transform-box: fill-box; transform-origin: center;
+  animation: tg-occhiolino 3.6s ease-in-out infinite;
+}
+@keyframes tg-occhiolino { 0%, 88%, 100% { transform: none; } 93% { transform: scaleY(.1); } }
 
 .tg-vapore path {
   fill: none; stroke: rgba(255, 247, 235, .55); stroke-width: 3; stroke-linecap: round; opacity: 0;
@@ -93,5 +152,13 @@
 
 @media (prefers-reduced-motion: reduce) {
   .tacos-disegno svg, .tacos.rimbalzo .tacos-disegno, .tacos.fatto .tacos-disegno { animation: none; }
+  .tacos-pronto { animation-name: tg-pronto-fermo; }
+  .tacos-disegno::before, .tacos.fatto .tg-occhi, .tacos.scatto .tacos-passo { animation: none; }
+  .tacos-fumetto.via { animation-name: tg-pronto-fermo; }
   .tacos.fatto .tg-vapore path { animation: none; opacity: .6; }
+}
+/* Senza movimento: il bottone resta fermo qualche secondo e poi si spegne. */
+@keyframes tg-pronto-fermo {
+  0%, 92% { opacity: 1; visibility: visible; }
+  100% { opacity: 0; visibility: hidden; }
 }

@@ -59,13 +59,19 @@ Vanno aggiornati in **tre** punti di `index.html`: la tabella, `LOCALE.fasce` ne
 ## Il French Tacos che si prepara (la firma di D'Aladin)
 Scorrendo la pagina, un French Tacos disegnato si prepara da solo: piadina → carne alla griglia →
 patatine → insalata e pomodoro → formaggio → salsa → si chiude a pacchetto → sulla piastra.
-È pronto quando arrivi a "Ordina" e lì compare il bottone **Ordina il tuo** (apre l'ordine).
+È pronto quando finisci di guardare il menu (pochi arrivano in fondo alla pagina) e lì compare
+il bottone **Ordina il tuo**, che apre l'ordine. Sul telefono il bottone resta qualche secondo,
+poi sparisce per non coprire il resto: da lì in poi si tocca il tondino.
 - Telefono e tablet: tondino nella testata, in alto a destra. Da 1200px: grande, di fianco al
   contenuto, con il nome del passo e una barra di avanzamento.
 - Segue lo scorrimento, non un timer: se torni su, si disfa.
 - È tutto disegnato in `scorrimento.js` (SVG): niente immagini né librerie, pesa pochissimo.
   Colori e forme degli ingredienti sono in cima al file; i tempi delle fasi sono nell'oggetto `T`.
-- Quando aggiungi un piatto all'ordine fa un saltello; quando è pronto fuma.
+- Per farsi notare: alone dorato che pulsa, fumetti a ogni passo ("Dentro le patatine!",
+  "Formaggio fuso!"; i testi sono in `BATTUTE` in `scorrimento.js`) e, quando è pronto, una
+  faccina che sorride e sbatte gli occhi. All'apertura dice "Scorri: lo preparo io!".
+- I fumetti non si ripetono se torni su e giù. Quando aggiungi un piatto all'ordine fa un
+  saltello; quando è pronto fuma.
 - Chi ha chiesto al telefono meno animazioni vede gli ingredienti comparire senza movimenti.
 - **Non va nel format base** per gli altri locali: è quello che rende unico questo sito.
 
