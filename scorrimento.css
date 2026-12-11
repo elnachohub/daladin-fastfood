@@ -1,0 +1,97 @@
+/* Effetti a scorrimento (scorrimento.js): il French Tacos che si prepara,
+   le sezioni che compaiono, l'entrata della prima schermata. Solo D'Aladin. */
+
+/* ---------- Prima schermata: entra in scena al caricamento ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .apertura-testo > * { animation: entra .7s cubic-bezier(.2, .7, .2, 1) both; }
+  .apertura-testo > :nth-child(2) { animation-delay: .05s; }
+  .apertura-testo > :nth-child(3) { animation-delay: .1s; }
+  .apertura-testo > :nth-child(4) { animation-delay: .18s; }
+  .apertura-testo > :nth-child(5) { animation-delay: .26s; }
+  .apertura-testo > :nth-child(6) { animation-delay: .34s; }
+  .apertura-foto img { animation: foto-entra .9s .12s cubic-bezier(.2, .7, .2, 1) both; }
+}
+@keyframes entra { from { opacity: 0; transform: translateY(18px); } }
+@keyframes foto-entra { from { opacity: 0; transform: rotate(-10deg) scale(.9); } }
+
+/* ---------- Sezioni che compaiono scorrendo ---------- */
+.rivela {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1);
+}
+.rivela.visto { opacity: 1; transform: none; }
+
+/* ---------- Il French Tacos ----------
+   Telefono e tablet: tondino fisso nella testata, a destra (la testata gli
+   lascia spazio). Non copre mai il contenuto. */
+.tacos {
+  position: fixed; z-index: 21; top: 5px; right: 12px; width: 56px;
+  pointer-events: none;
+}
+.tacos-disegno svg { display: block; width: 100%; height: auto; overflow: visible; }
+.tg-piatto { fill: var(--fondo-2); stroke: rgba(251, 243, 232, .14); stroke-width: 2; }
+.tacos-testo, .tacos-barra, .tacos-aiuto { display: none; }
+@media (max-width: 1199px) { .testata { padding-right: 84px; } }
+
+/* "Ordina il tuo": compare quando il tacos è pronto. */
+.tacos-pronto { pointer-events: auto; }
+.tacos-pronto[hidden] { display: none; }
+@media (max-width: 1199px) {
+  .tacos-pronto {
+    position: absolute; top: calc(100% + 8px); right: 0;
+    min-height: 0; padding: 7px 14px; font-size: .85rem; white-space: nowrap;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .45);
+  }
+}
+
+/* Da 1200px: il tacos sta di fianco al contenuto, grande, col nome del passo.
+   Il contenuto si sposta a sinistra solo quanto serve: su schermi molto
+   larghi (da 1700px) c'è già spazio e non si sposta per niente. */
+@media (min-width: 1200px) {
+  main { padding-right: clamp(0px, 1700px - 100vw, 290px); }
+  .piede { padding-right: calc(16px + clamp(0px, 1700px - 100vw, 290px)); }
+  .tacos {
+    top: 50%; right: max(24px, calc((100vw - 1700px) / 2 + 24px)); width: 250px;
+    transform: translateY(-50%); text-align: center;
+  }
+  .tacos-testo { display: block; margin-top: 10px; }
+  .tacos-num {
+    display: block; color: var(--zafferano); font-weight: 800; font-size: .75rem;
+    letter-spacing: .14em; text-transform: uppercase;
+  }
+  .tacos-passo { display: block; font-family: var(--titoli); font-weight: 800; font-size: 1.4rem; line-height: 1.15; }
+  .tacos-barra {
+    display: block; width: 64%; height: 4px; margin: 12px auto 0;
+    border-radius: 99px; background: var(--bordo); overflow: hidden;
+  }
+  .tacos-barra span { display: block; height: 100%; width: calc(var(--p, 0) * 100%); background: var(--zafferano); }
+  .tacos.inizio .tacos-aiuto { display: block; margin: 10px 0 0; color: var(--testo-tenue); font-size: .88rem; }
+  .tacos.fatto .tacos-barra { display: none; }
+  .tacos-pronto { margin-top: 14px; }
+}
+
+/* Arriva sul piatto al caricamento, saltella quando aggiungi qualcosa,
+   e quando è pronto fuma e "respira". */
+.tacos-disegno svg { animation: tg-arriva .9s cubic-bezier(.3, 1.4, .5, 1) both; }
+@keyframes tg-arriva { from { opacity: 0; transform: scale(.5) rotate(-60deg); } }
+.tacos.rimbalzo .tacos-disegno { animation: tg-rimbalzo .45s ease; }
+@keyframes tg-rimbalzo { 40% { transform: scale(1.15) rotate(5deg); } }
+.tacos.fatto .tacos-disegno { animation: tg-respira 1.8s ease-in-out infinite; }
+@keyframes tg-respira { 50% { transform: scale(1.05); } }
+
+.tg-vapore path {
+  fill: none; stroke: rgba(255, 247, 235, .55); stroke-width: 3; stroke-linecap: round; opacity: 0;
+}
+.tacos.fatto .tg-vapore path { animation: tg-vapore 2.4s ease-in-out infinite; }
+.tacos.fatto .tg-vapore path:nth-child(2) { animation-delay: .8s; }
+.tacos.fatto .tg-vapore path:nth-child(3) { animation-delay: 1.6s; }
+@keyframes tg-vapore {
+  0% { opacity: 0; transform: translateY(8px); }
+  35% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-16px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tacos-disegno svg, .tacos.rimbalzo .tacos-disegno, .tacos.fatto .tacos-disegno { animation: none; }
+  .tacos.fatto .tg-vapore path { animation: none; opacity: .6; }
+}

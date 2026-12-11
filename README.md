@@ -15,6 +15,8 @@ poi apri http://localhost:8040
   + in fondo il blocco `LOCALE` (orari, numero WhatsApp)
 - `stile.css` — stile unico, colori presi dalle foto dei piatti
 - `ordine.js` + `ordine.css` — ordini dal sito via WhatsApp (vedi sotto)
+- `scorrimento.js` + `scorrimento.css` — il French Tacos che si prepara scorrendo + sezioni
+  che compaiono (solo D'Aladin, vedi sotto)
 - `img/provvisorie/` — foto dei piatti dal listino Deliveroo (vedi sotto)
 
 ## Fonti dei dati
@@ -54,11 +56,25 @@ Vanno aggiornati in **tre** punti di `index.html`: la tabella, `LOCALE.fasce` ne
 - Il carrello resta salvato nel telefono del cliente anche se chiude la pagina.
 - Niente server né costi: funziona anche sull'anteprima GitHub Pages.
 
+## Il French Tacos che si prepara (la firma di D'Aladin)
+Scorrendo la pagina, un French Tacos disegnato si prepara da solo: piadina → carne alla griglia →
+patatine → insalata e pomodoro → formaggio → salsa → si chiude a pacchetto → sulla piastra.
+È pronto quando arrivi a "Ordina" e lì compare il bottone **Ordina il tuo** (apre l'ordine).
+- Telefono e tablet: tondino nella testata, in alto a destra. Da 1200px: grande, di fianco al
+  contenuto, con il nome del passo e una barra di avanzamento.
+- Segue lo scorrimento, non un timer: se torni su, si disfa.
+- È tutto disegnato in `scorrimento.js` (SVG): niente immagini né librerie, pesa pochissimo.
+  Colori e forme degli ingredienti sono in cima al file; i tempi delle fasi sono nell'oggetto `T`.
+- Quando aggiungi un piatto all'ordine fa un saltello; quando è pronto fuma.
+- Chi ha chiesto al telefono meno animazioni vede gli ingredienti comparire senza movimenti.
+- **Non va nel format base** per gli altri locali: è quello che rende unico questo sito.
+
 ## Riusarlo per un altro locale
 `ordine.js` e `ordine.css` non sanno niente di D'Aladin. Per un altro fast food:
 1. menu in HTML con la stessa struttura (`.categoria` > `.piatto` > `.nome` / `.prezzo` / `.prezzo-menu`);
 2. attributi `data-ordine-*` sulle categorie dove servono scelte (vedi il commento sopra il menu);
 3. blocco `LOCALE` in fondo a `index.html`: nome, sigla, numero WhatsApp, orari.
+4. senza `scorrimento.js`/`.css` e senza il blocco `<div class="tacos">`: quelli sono di D'Aladin.
 
 ## Farsi trovare su Google (dopo la pubblicazione)
 Il sito da solo non basta: per "fast food rovereto" Google mostra prima la **mappa con 3 locali**,

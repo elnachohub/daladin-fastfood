@@ -21,6 +21,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="stile.css">
   <link rel="stylesheet" href="ordine.css">
+  <link rel="stylesheet" href="scorrimento.css">
 
   <!-- Dati strutturati: dicono a Google, in un formato che legge da solo, che
        questo è un fast food (non un ristorante generico), dove si trova e cosa
@@ -69,6 +70,19 @@
       <a href="#dove">Dove siamo</a>
     </nav>
   </header>
+
+  <!-- IL FRENCH TACOS CHE SI PREPARA mentre scorri (scorrimento.js lo
+       disegna qui dentro). È la firma di questo sito: gli altri locali hanno
+       il format base senza. Su telefono è un tondino nella testata, da 1200px
+       sta di fianco al contenuto. Il disegno è decorativo (aria-hidden); il
+       bottone "Ordina il tuo" compare quando il tacos è pronto. -->
+  <div class="tacos" id="tacos">
+    <div class="tacos-disegno" aria-hidden="true"></div>
+    <p class="tacos-testo" aria-hidden="true"><span class="tacos-num"></span><span class="tacos-passo"></span></p>
+    <div class="tacos-barra" aria-hidden="true"><span></span></div>
+    <p class="tacos-aiuto" aria-hidden="true">Scorri: lo prepariamo per te</p>
+    <a class="tacos-pronto bottone primario" href="#ordina" data-apri-ordine hidden>Ordina il tuo</a>
+  </div>
 
   <main id="top">
 
@@ -373,5 +387,7 @@
   </script>
   <!-- Ordini dal sito: carrello + invio su WhatsApp, si paga alla cassa. -->
   <script src="ordine.js"></script>
+  <!-- Effetti a scorrimento: il French Tacos che si prepara, sezioni che compaiono. -->
+  <script src="scorrimento.js"></script>
 </body>
 </html>
