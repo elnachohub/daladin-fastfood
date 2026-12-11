@@ -43,7 +43,7 @@ Vanno aggiornati in **tre** punti di `index.html`: la tabella, `LOCALE.fasce` ne
 
 ## Ordini dal sito (ritiro, si paga alla cassa)
 - Accanto a ogni piatto c'è un **+**. Se serve chiede: solo o Menù, **bibita del Menù**, carne o
-  gusto, **salse (anche due insieme**, `salseMax`), **"Togli qualcosa?"** (senza cipolle, senza
+  gusto, **salse (fino a tre insieme**, `salseMax`), **"Togli qualcosa?"** (senza cipolle, senza
   pomodoro…) e la **quantità**. A chi prende un piatto "solo" propone **"Ci aggiungi da bere?"**
   (+ € 2,00, di base "No, grazie"). Patatine, acqua e simili si aggiungono con un tocco, senza domande.
 - Le domande si scrivono nell'HTML del menu: `data-ordine-senza` (ingredienti da togliere),
@@ -58,8 +58,8 @@ Vanno aggiornati in **tre** punti di `index.html`: la tabella, `LOCALE.fasce` ne
 - **Preordini** (`preordini: true`): a locale chiuso si ordina già per la prossima apertura
   ("Domani alle 12:00"). Il messaggio arriva come *Preordine dal sito* e il locale lo conferma
   quando apre. Con `preordini: false` fuori orario l'ordine si prepara ma non si invia.
-- DA CONFERMARE col proprietario: il Menù comprende una bibita (`menuBibita`)? Quante salse
-  insieme (`salseMax`)?
+- DA CONFERMARE col proprietario: il Menù comprende una bibita (`menuBibita`)? Cosa c'è
+  dentro i panini (oggi: insalata, pomodori, cipolle)?
 - I prezzi li legge dal menu in HTML: un prezzo cambiato lì vale anche per gli ordini. Un piatto
   nuovo (copiando una riga `<li class="piatto">`) riceve il + da solo.
 - Il carrello resta salvato nel telefono del cliente anche se chiude la pagina.
