@@ -75,12 +75,14 @@
        disegna qui dentro). È la firma di questo sito: gli altri locali hanno
        il format base senza. Su telefono è un tondino nella testata, da 1200px
        sta di fianco al contenuto. Il disegno è decorativo (aria-hidden); il
-       bottone "Ordina il tuo" compare quando il tacos è pronto. -->
+       bottone "Ordina il tuo" c'è sempre: apre la scelta del French Tacos
+       (o l'ordine, se nel carrello c'è già qualcosa) e pulsa quando il
+       tacos è pronto. -->
   <div class="tacos" id="tacos">
     <div class="tacos-disegno" aria-hidden="true"></div>
     <p class="tacos-testo" aria-hidden="true"><span class="tacos-num"></span><span class="tacos-passo"></span></p>
     <div class="tacos-barra" aria-hidden="true"><span></span></div>
-    <a class="tacos-pronto bottone primario" href="#ordina" data-apri-ordine hidden><span class="tacos-solo-piccolo">Pronto! </span>Ordina il tuo</a>
+    <a class="tacos-pronto bottone primario" href="#menu" data-ordina-categoria="French Tacos" data-conta aria-label="Ordina il tuo French Tacos">Ordina<span class="tacos-largo"> il tuo</span></a>
   </div>
 
   <main id="top">
@@ -139,14 +141,17 @@
          Per aggiungere un piatto copia una riga <li class="piatto">: il "+"
          per ordinarlo compare da solo (ordine.js legge i prezzi da qui).
          Gli attributi data-ordine-* dicono cosa chiedere a chi ordina:
-         data-ordine-nome = nome nel messaggio, data-ordine-salsa = chiede la
-         salsa, data-ordine-scelta = "Domanda: opzione|opzione". -->
+         data-ordine-nome = nome nel messaggio, data-ordine-salsa = chiede le
+         salse (quante: LOCALE.salseMax), data-ordine-scelta = "Domanda:
+         opzione|opzione", data-ordine-senza = ingredienti che si possono
+         togliere, data-ordine-bibite = da qui si sceglie la bibita del Menù
+         (e quella in più per chi prende il piatto solo). -->
     <section id="menu" class="sezione">
       <h2>Il menu</h2>
       <p class="nota-sezione">Prezzi al banco, in euro. Quasi tutto c'è anche in versione <strong>Menù</strong>. Chiedi pure per allergeni.<span class="solo-ordini"> Tocca <strong>+</strong> per ordinare e passare a ritirare: paghi alla cassa.</span></p>
 
       <div class="menu-griglia">
-        <article class="categoria" data-ordine-nome="French Tacos" data-ordine-salsa>
+        <article class="categoria" data-ordine-nome="French Tacos" data-ordine-salsa data-ordine-senza="Patatine|Insalata|Pomodoro|Formaggio">
           <h3>French Tacos</h3>
           <p class="nota-cat">Con patatine<span class="surg" aria-label="prodotto surgelato">*</span>, insalata, pomodoro, formaggio e salsa a scelta.</p>
           <ul>
@@ -158,7 +163,7 @@
           </ul>
         </article>
 
-        <article class="categoria" data-ordine-nome="Panino" data-ordine-salsa>
+        <article class="categoria" data-ordine-nome="Panino" data-ordine-salsa data-ordine-senza="Insalata|Pomodori|Cipolle|Cetriolini">
           <img class="foto-cat" src="img/provvisorie/panino-pollo.jpg" alt="Panino al pollo con patatine" width="900" height="900" loading="lazy">
           <h3>Panini</h3>
           <p class="nota-cat">Con insalata mista, pomodori, cipolle, cetriolini e salsa a scelta.</p>
@@ -202,7 +207,7 @@
           </ul>
         </article>
 
-        <article class="categoria">
+        <article class="categoria" data-ordine-bibite>
           <h3>Da bere</h3>
           <ul>
             <li class="piatto" data-ordine-nome="Lattina" data-ordine-scelta="Gusto: Coca-Cola|Coca-Cola Zero|Fanta|Sprite|Tè limone|Tè pesca"><span class="nome">Lattine: Coca-Cola, Coca-Cola Zero, Fanta, Sprite, tè limone, tè pesca</span><span class="prezzo">2,00</span></li>
@@ -352,6 +357,13 @@
         whatsapp: '390464665020',
         // DA COMPLETARE: cosa c'è nel Menù, es. 'patatine e una bibita'. Vuoto = non lo dice.
         menuInclude: '',
+        // DA CONFERMARE: il Menù comprende una bibita? Se sì chiede quale (dalla categoria "Da bere").
+        menuBibita: true,
+        // DA CONFERMARE: quante salse si possono mettere insieme in un tacos o panino.
+        salseMax: 2,
+        // A locale chiuso si può già ordinare per la prossima apertura (arriva come "Preordine").
+        // false = fuori orario l'ordine si prepara ma non si invia.
+        preordini: true,
         fasce: { 0: [[1050, 1410]], 1: feriale, 2: feriale, 3: feriale, 4: feriale, 5: feriale, 6: feriale },
         anticipo: 15,   // minuti minimi per preparare un ordine
         stopOrdini: 15, // niente ordini dal sito negli ultimi 15 minuti prima di chiudere

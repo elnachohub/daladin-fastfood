@@ -28,7 +28,8 @@
   position: fixed; z-index: 21; top: 4px; right: 12px; width: 76px;
   pointer-events: none;
 }
-.tacos-disegno { position: relative; }
+/* Il disegno si tocca sempre: apre l'ordine come "Ordina il tuo". */
+.tacos-disegno { position: relative; pointer-events: auto; cursor: pointer; }
 .tacos-disegno svg { display: block; width: 100%; height: auto; overflow: visible; }
 /* Alone dorato dietro il piatto: lo stacca dal fondo scuro e "respira". */
 .tacos-disegno::before {
@@ -39,11 +40,6 @@
 @keyframes tg-alone { 50% { opacity: .55; transform: scale(.92); } }
 .tg-piatto { fill: var(--fondo-2); stroke: rgba(245, 165, 36, .45); stroke-width: 3; }
 .tacos-testo, .tacos-barra { display: none; }
-@media (max-width: 1199px) {
-  .testata { padding-right: 104px; }
-  .tacos-solo-piccolo { display: inline; margin-right: .3em; }
-}
-@media (min-width: 1200px) { .tacos-solo-piccolo { display: none; } }
 
 /* Fumetto: il tacos dice cosa sta succedendo, poi sparisce da solo.
    Telefono: sotto il tondino. Da 1200px: sopra il piatto. */
@@ -67,27 +63,26 @@
   100% { opacity: 0; visibility: hidden; transform: translateY(-4px) scale(.96); }
 }
 
-/* "Ordina il tuo": compare quando il tacos è pronto. */
-.tacos-pronto { pointer-events: auto; }
-.tacos-pronto[hidden] { display: none; }
-/* Quando è pronto, il disegno stesso apre l'ordine. */
-.tacos.fatto .tacos-disegno { pointer-events: auto; cursor: pointer; }
-/* Telefono e tablet: "Ordina il tuo" appare sotto il tondino per qualche
-   secondo e poi sparisce, così non copre recensioni e orari per il resto
-   della pagina. Il tondino che "respira" resta tappabile. */
+/* "Ordina il tuo": c'è sempre. Quando il tacos è pronto pulsa tre volte. */
+.tacos-pronto { position: relative; pointer-events: auto; white-space: nowrap; }
+.tacos-largo { margin-left: .3em; }
+.tacos.fatto .tacos-pronto { animation: tg-pulsa 1.2s ease-in-out 3; }
+@keyframes tg-pulsa {
+  50% { transform: scale(1.08); box-shadow: 0 0 0 8px rgba(245, 165, 36, .22); }
+}
+/* Telefono e tablet: pillola nella testata, a sinistra del tondino.
+   La testata le lascia spazio (sul telefono basta quello del tondino: a
+   sinistra c'è solo il logo; da tablet a destra ci sono anche i link). */
 @media (max-width: 1199px) {
+  .testata { padding-right: 104px; }
   .tacos-pronto {
-    position: absolute; top: calc(100% + 8px); right: 0;
-    min-height: 0; padding: 7px 14px; font-size: .85rem; white-space: nowrap;
+    position: absolute; top: 9px; right: calc(100% + 8px);
+    min-height: 38px; padding: 0 16px; font-size: .9rem;
     box-shadow: 0 8px 24px rgba(0, 0, 0, .45);
-    animation: tg-pronto-breve 4.5s ease both;
   }
 }
-@keyframes tg-pronto-breve {
-  0% { opacity: 0; transform: translateY(-6px); }
-  8%, 85% { opacity: 1; transform: none; visibility: visible; }
-  100% { opacity: 0; transform: translateY(-6px); visibility: hidden; }
-}
+@media (min-width: 700px) and (max-width: 1199px) { .testata { padding-right: 250px; } }
+@media (max-width: 359px) { .tacos-largo { display: none; } }
 
 /* Da 1200px: il tacos sta di fianco al contenuto, grande, col nome del passo.
    Il contenuto si sposta a sinistra solo quanto serve: su schermi molto
@@ -152,12 +147,12 @@
 
 @media (prefers-reduced-motion: reduce) {
   .tacos-disegno svg, .tacos.rimbalzo .tacos-disegno, .tacos.fatto .tacos-disegno { animation: none; }
-  .tacos-pronto { animation-name: tg-pronto-fermo; }
+  .tacos.fatto .tacos-pronto { animation: none; }
   .tacos-disegno::before, .tacos.fatto .tg-occhi, .tacos.scatto .tacos-passo { animation: none; }
   .tacos-fumetto.via { animation-name: tg-pronto-fermo; }
   .tacos.fatto .tg-vapore path { animation: none; opacity: .6; }
 }
-/* Senza movimento: il bottone resta fermo qualche secondo e poi si spegne. */
+/* Senza movimento: il fumetto resta fermo qualche secondo e poi si spegne. */
 @keyframes tg-pronto-fermo {
   0%, 92% { opacity: 1; visibility: visible; }
   100% { opacity: 0; visibility: hidden; }

@@ -7,7 +7,9 @@
       insalata e pomodoro, formaggio e salsa; poi la piadina si chiude a
       pacchetto e va sulla piastra. È pronto quando hai visto tutto il menu
       (pochi arrivano in fondo alla pagina, e chi ha appena letto il menu è
-      pronto a ordinare): lì diventa il bottone "Ordina il tuo".
+      pronto a ordinare): lì fa la faccina e il bottone "Ordina il tuo"
+      pulsa. Il bottone (e il disegno stesso) si può toccare sempre: apre
+      la scelta del French Tacos (ordine.js).
       Segue lo scorrimento, non un timer: se torni su, si disfa.
       Su telefono è un tondino nella testata; da 1200px in su sta di fianco.
       Per farsi notare: alone dorato, fumetti a ogni passo ("Dentro le
@@ -231,7 +233,6 @@
 
   var testoNum = box.querySelector('.tacos-num'), testoPasso = box.querySelector('.tacos-passo');
   var pronto = box.querySelector('.tacos-pronto');
-  var grande = window.matchMedia('(min-width: 1200px)');
 
   /* ---------- Fumetti: il tacos racconta cosa sta succedendo ---------- */
   var BATTUTE = ['Scorri: lo preparo io!', 'Prima la carne!', 'Dentro le patatine!', 'Insalata e pomodoro!',
@@ -340,15 +341,11 @@
       box.classList.add('scatto');
       if (passo > raccontato) {
         raccontato = passo;
-        // Sul telefono, a tacos pronto parla già il bottone "Pronto! Ordina il tuo".
-        if (!(fatto && !grande.matches)) fumetto(BATTUTE[passo]);
+        fumetto(BATTUTE[passo]);
         saltello();
       }
     }
     box.classList.toggle('fatto', fatto);
-    pronto.hidden = !fatto;
-    // Sul telefono fumetto e bottone stanno nello stesso punto: quando è pronto vince il bottone.
-    if (fatto && !grande.matches) nuvola.classList.remove('via');
     box.style.setProperty('--p', p);
   }
 
@@ -365,11 +362,8 @@
   // Appena arrivato sul piatto si presenta (solo se sei ancora in cima).
   setTimeout(function () { if (ultimoP < 0.03) fumetto(BATTUTE[0], 4); }, 1100);
 
-  // Quando è pronto anche il disegno apre l'ordine: sul telefono il bottone
-  // "Ordina il tuo" si vede solo per qualche secondo, poi resta il tondino.
-  box.querySelector('.tacos-disegno').addEventListener('click', function () {
-    if (box.classList.contains('fatto')) pronto.click();
-  });
+  // Anche il disegno apre l'ordine, in qualsiasi momento: fa quello che fa "Ordina il tuo".
+  box.querySelector('.tacos-disegno').addEventListener('click', function () { pronto.click(); });
 
   // Quando aggiungi qualcosa all'ordine, il tacos fa un saltello.
   document.addEventListener('click', function (e) {

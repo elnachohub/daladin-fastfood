@@ -107,7 +107,10 @@ button.bottone { font: inherit; font-weight: 700; cursor: pointer; background: n
   border-top: 1px solid var(--bordo); font-weight: 700;
 }
 .carrello-totale b { font-variant-numeric: tabular-nums; }
-.vuoto { margin: 0 0 12px; color: var(--testo-tenue); }
+.vuoto { margin: 0; color: var(--testo-tenue); }
+/* "+ French Tacos" e "+ Altro dal menu" sotto il carrello. */
+.carrello-altro { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+.carrello-altro .bottone { min-height: 40px; padding: 0 14px; font-size: .88rem; border-width: 1px; }
 
 .campi { display: grid; gap: 12px; margin-top: 4px; }
 .campi label { display: grid; gap: 6px; font-weight: 600; font-size: .92rem; }
@@ -125,6 +128,7 @@ button.bottone { font: inherit; font-weight: 700; cursor: pointer; background: n
 .inviato-azioni .bottone { min-height: 44px; font-size: .92rem; padding: 0 16px; }
 .chat-avviso { margin: 0 0 10px; font-size: .88rem; color: var(--testo-tenue); text-align: center; }
 .chat:not(.aperto) .chat-avviso { color: #f08a72; }
+.chat.preordine .chat-avviso { color: var(--zafferano); }
 
 /* ---------- Scelte del piatto: pulsanti a pillola ---------- */
 .scelte { border: 0; margin: 0 0 20px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
@@ -141,6 +145,24 @@ button.bottone { font: inherit; font-weight: 700; cursor: pointer; background: n
 .chip input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
 .chip:has(:checked) { background: var(--zafferano); border-color: var(--zafferano); color: var(--fondo); }
 .chip:has(:focus-visible) { outline: 3px solid var(--zafferano); outline-offset: 2px; }
+/* Salse oltre il massimo: spente finché non ne togli una. */
+.chip:has(:disabled) { opacity: .35; cursor: not-allowed; }
+.chip:has(:disabled) input { cursor: not-allowed; }
+/* "Togli qualcosa?": quello che togli si barra, non si accende. */
+.chip.togli:has(:checked) {
+  background: none; border-color: var(--rosso); color: var(--testo-tenue);
+  text-decoration: line-through; text-decoration-color: var(--rosso); text-decoration-thickness: 2px;
+}
+.scelte.da-bere { padding-top: 16px; border-top: 1px dashed var(--bordo); }
+.scelte.da-bere legend { float: left; width: 100%; }
+
+/* Piede della scelta: quantità a sinistra, "Aggiungi · € 9,00" a destra. */
+.scelta-piede { display: flex; align-items: center; gap: 12px; }
+.foglio-piede.scelta-piede .bottone { flex: 1; width: auto; }
+.scelta-qta { flex: none; }
+.scelta-qta button { width: 40px; height: 40px; }
+.scelta-qta button:disabled { opacity: .35; cursor: not-allowed; }
+.scelta-qta output { min-width: 2ch; text-align: center; font-weight: 800; font-variant-numeric: tabular-nums; }
 
 /* ---------- Bottone fisso "Ordina e ritira" (da tablet in su) ---------- */
 .chat-lancia {
