@@ -1,0 +1,195 @@
+/* Ordini dal sito (ordine.js): bottoni "+", pannello a forma di chat,
+   scelte del piatto, avviso "Aggiunto". Usa le variabili di stile.css. */
+
+/* Il suggerimento "tocca +" compare solo se gli ordini funzionano davvero. */
+.solo-ordini { display: none; }
+.ordini-attivi .solo-ordini { display: inline; }
+
+/* ---------- Bottone "+" accanto a ogni piatto ---------- */
+.ordini-attivi .piatto { grid-template-columns: 1fr auto 44px; }
+.aggiungi {
+  grid-column: 3; grid-row: 1 / span 2; align-self: center; justify-self: end;
+  width: 40px; height: 40px; padding: 0; border-radius: 50%;
+  border: 2px solid var(--zafferano); background: none; color: var(--zafferano);
+  font: 800 1.5rem/1 system-ui, sans-serif; cursor: pointer;
+  transition: background .15s, color .15s, transform .15s;
+}
+.aggiungi:hover { background: var(--zafferano); color: var(--fondo); }
+.aggiungi:active { transform: scale(.9); }
+
+/* ---------- Bottoni veri (<button>) con l'aspetto dei link-bottone ---------- */
+button.bottone { font: inherit; font-weight: 700; cursor: pointer; background: none; color: inherit; }
+.bottone[disabled] { opacity: .45; cursor: not-allowed; transform: none; }
+
+/* ---------- Fogli: pannello ordine e scelte ----------
+   Su telefono salgono dal basso (sotto il pollice); da tablet in su il
+   pannello ordine sta in basso a destra, come una chat. */
+.foglio {
+  --alt: min(92dvh, 760px);
+  color-scheme: dark;
+  padding: 0; border: 1px solid var(--bordo); border-bottom: 0;
+  background: var(--fondo-2); color: var(--testo);
+  width: 100%; max-width: 100%; max-height: var(--alt);
+  margin: auto 0 0; border-radius: 22px 22px 0 0; overflow: hidden;
+  box-shadow: 0 -20px 60px rgba(0, 0, 0, .5);
+}
+.foglio::backdrop { background: rgba(12, 8, 6, .62); }
+.foglio[open] { animation: foglio-su .22s ease-out; }
+@keyframes foglio-su { from { transform: translateY(28px); opacity: 0; } }
+.foglio-dentro { display: flex; flex-direction: column; max-height: var(--alt); }
+.foglio-testa {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 12px 12px 16px; border-bottom: 1px solid var(--bordo);
+}
+.foglio-testa h3 { flex: 1; font-size: 1.45rem; }
+.foglio-corpo { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 16px; }
+.foglio-piede {
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--bordo);
+}
+.foglio-piede .bottone { width: 100%; }
+.chiudi {
+  margin-left: auto; flex: none; width: 44px; height: 44px; border-radius: 50%; border: 0;
+  background: rgba(251, 243, 232, .08); color: var(--testo);
+  font: 400 1.7rem/1 system-ui, sans-serif; cursor: pointer;
+}
+@media (min-width: 700px) {
+  .foglio { width: 440px; margin: auto; border: 1px solid var(--bordo); border-radius: 22px; }
+  .foglio.chat { --alt: min(720px, calc(100dvh - 48px)); width: 400px; margin: auto 24px 24px auto; }
+}
+
+/* ---------- Chat ---------- */
+.chat-avatar {
+  position: relative; flex: none; width: 42px; height: 42px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--zafferano); color: var(--fondo);
+  font: 800 .95rem/1 var(--titoli); letter-spacing: -.02em;
+}
+/* Pallino online/offline sull'avatar, come nelle app di messaggi. */
+.chat-avatar::after {
+  content: ""; position: absolute; right: -1px; bottom: -1px;
+  width: 13px; height: 13px; border-radius: 50%;
+  background: #8a7d70; border: 2px solid var(--fondo-2);
+}
+.aperto .chat-avatar::after { background: #4cd07a; }
+.chat-nome { margin: 0; font-weight: 800; line-height: 1.2; }
+.chat-stato, .lancia-stato { margin: 0; font-size: .82rem; color: var(--testo-tenue); font-weight: 400; }
+.aperto .chat-stato, .aperto .lancia-stato { color: #7fd894; }
+
+.chat-corpo { display: flex; flex-direction: column; gap: 12px; }
+.bolla {
+  margin: 0; max-width: 88%; padding: 12px 14px;
+  border-radius: 18px 18px 18px 4px; background: rgba(251, 243, 232, .08);
+}
+.bolla.mia {
+  align-self: flex-end; border-radius: 18px 18px 4px 18px;
+  background: #3b2a1c; border: 1px solid rgba(245, 165, 36, .35);
+}
+.carrello { width: 92%; max-width: 92%; }
+.carrello-titolo { margin: 0; font-weight: 800; color: var(--zafferano); }
+.carrello ul { list-style: none; margin: 8px 0 0; padding: 0; }
+.riga {
+  display: grid; grid-template-columns: 1fr auto; gap: 6px 10px;
+  padding: 10px 0; border-top: 1px dashed var(--bordo);
+}
+.riga-nome { display: block; font-weight: 700; line-height: 1.3; }
+.riga-det { display: block; font-size: .85rem; color: var(--testo-tenue); }
+.riga-prezzo { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.qta { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; }
+.qta button {
+  width: 36px; height: 36px; padding: 0; border-radius: 50%;
+  border: 1px solid var(--bordo); background: none; color: var(--testo);
+  font: 700 1.2rem/1 system-ui, sans-serif; cursor: pointer;
+}
+.qta span { min-width: 2ch; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+.carrello-totale {
+  display: flex; justify-content: space-between; margin: 0; padding-top: 10px;
+  border-top: 1px solid var(--bordo); font-weight: 700;
+}
+.carrello-totale b { font-variant-numeric: tabular-nums; }
+.vuoto { margin: 0 0 12px; color: var(--testo-tenue); }
+
+.campi { display: grid; gap: 12px; margin-top: 4px; }
+.campi label { display: grid; gap: 6px; font-weight: 600; font-size: .92rem; }
+.campi small { font-weight: 400; color: var(--testo-tenue); }
+.campi input, .campi select, .campi textarea {
+  width: 100%; padding: 11px 12px; border-radius: 12px;
+  border: 1px solid var(--bordo); background: var(--fondo); color: var(--testo);
+  /* Sotto i 16px l'iPhone ingrandisce la pagina quando tocchi il campo. */
+  font: 16px/1.4 system-ui, -apple-system, sans-serif;
+}
+.campi textarea { resize: vertical; }
+.inviato { display: grid; gap: 10px; }
+.inviato[hidden] { display: none; }
+.inviato-azioni { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.inviato-azioni .bottone { min-height: 44px; font-size: .92rem; padding: 0 16px; }
+.chat-avviso { margin: 0 0 10px; font-size: .88rem; color: var(--testo-tenue); text-align: center; }
+.chat:not(.aperto) .chat-avviso { color: #f08a72; }
+
+/* ---------- Scelte del piatto: pulsanti a pillola ---------- */
+.scelte { border: 0; margin: 0 0 20px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.scelte:last-child { margin-bottom: 0; }
+.scelte legend { padding: 0; margin-bottom: 10px; font-weight: 800; }
+.scelta-nota { width: 100%; margin: -4px 0 4px; font-size: .85rem; color: var(--testo-tenue); }
+.chip {
+  position: relative; display: inline-flex; align-items: center;
+  min-height: 44px; padding: 0 16px; border-radius: 999px;
+  border: 1px solid var(--bordo); font-weight: 600; cursor: pointer; user-select: none;
+}
+/* Il pallino radio vero resta (serve per tastiera e "obbligatorio"),
+   solo invisibile e steso su tutta la pillola. */
+.chip input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.chip:has(:checked) { background: var(--zafferano); border-color: var(--zafferano); color: var(--fondo); }
+.chip:has(:focus-visible) { outline: 3px solid var(--zafferano); outline-offset: 2px; }
+
+/* ---------- Bottone fisso "Ordina e ritira" (da tablet in su) ---------- */
+.chat-lancia {
+  position: fixed; right: 20px; bottom: 20px; z-index: 25;
+  display: none; align-items: center; gap: 10px; padding: 7px 22px 7px 7px;
+  border-radius: 999px; border: 1px solid var(--bordo);
+  background: var(--fondo-2); color: var(--testo);
+  font: inherit; text-align: left; cursor: pointer;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .45); transition: transform .15s;
+}
+.chat-lancia:hover { transform: translateY(-2px); }
+.lancia-testo { display: grid; line-height: 1.25; }
+@media (min-width: 700px) { .chat-lancia { display: flex; } }
+
+/* Numero di pezzi nel carrello, sul bottone fisso e su "Ordina" in basso. */
+.conta {
+  position: absolute; top: -4px; right: -4px;
+  min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px;
+  background: var(--rosso); color: #fff; text-align: center;
+  font: 800 .75rem/22px system-ui, sans-serif;
+}
+.conta[hidden] { display: none; }
+.barra-mobile a { position: relative; }
+.barra-mobile .conta { position: static; margin-left: 6px; }
+
+/* ---------- Avviso "Aggiunto: …" ---------- */
+.avviso-ordine {
+  position: fixed; left: 50%; z-index: 40;
+  bottom: calc(76px + env(safe-area-inset-bottom));
+  display: flex; align-items: center; gap: 12px;
+  width: max-content; max-width: calc(100% - 24px);
+  padding: 6px 6px 6px 16px; border-radius: 999px;
+  background: var(--testo); color: var(--fondo); font-weight: 600;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .4);
+  opacity: 0; visibility: hidden; transform: translate(-50%, 16px);
+  transition: opacity .2s, transform .2s, visibility .2s;
+}
+.avviso-ordine.visibile { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.avviso-ordine span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.avviso-ordine button {
+  flex: none; min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px;
+  background: var(--fondo); color: var(--zafferano); font: inherit; font-weight: 700; cursor: pointer;
+}
+@media (min-width: 700px) { .avviso-ordine { bottom: 92px; } }
+
+/* ---------- Sezione "Ordina" ---------- */
+.ordina h3 { margin: 44px 0 8px; font-size: 1.5rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .foglio[open] { animation: none; }
+  .aggiungi, .chat-lancia, .avviso-ordine { transition: none; }
+}

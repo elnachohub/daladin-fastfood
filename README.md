@@ -12,7 +12,9 @@ poi apri http://localhost:8040
 
 ## File
 - `index.html` — tutta la pagina (apertura, menu, foto, recensioni, orari, dove, ordina)
+  + in fondo il blocco `LOCALE` (orari, numero WhatsApp)
 - `stile.css` — stile unico, colori presi dalle foto dei piatti
+- `ordine.js` + `ordine.css` — ordini dal sito via WhatsApp (vedi sotto)
 - `img/provvisorie/` — foto dei piatti dal listino Deliveroo (vedi sotto)
 
 ## Fonti dei dati
@@ -22,7 +24,10 @@ poi apri http://localhost:8040
   Sono i prezzi veri: quelli di Deliveroo sono più alti di circa 2 € a piatto, non usarli.
 
 ## Prima di pubblicare (cercare "DA COMPLETARE" nel codice)
+0. **WhatsApp per gli ordini**: attivare WhatsApp Business sul numero in `LOCALE.whatsapp`
+   (ora il fisso 0464 665020: si può, si verifica con una chiamata) o mettere il cellulare del locale.
 1. **Cosa include il "Menù"**: il cartellone non lo dice (dalle immagini: patatine + bibita?).
+   Quando si sa, scriverlo anche in `LOCALE.menuInclude`: compare nella scelta solo/Menù.
 2. **P. IVA** nel piede (obbligatoria per un'attività in Italia) e Instagram se c'è.
 3. **Link Glovo** diretto alla pagina del locale.
 4. **Foto**: quelle in `img/provvisorie/` vengono da Deliveroo. Servono gli originali e il permesso
@@ -31,8 +36,29 @@ poi apri http://localhost:8040
 5. Far confermare la frase "carne preparata da loro" (viene dalle recensioni).
 
 ## Se cambiano gli orari
-Vanno aggiornati in **tre** punti di `index.html`: la tabella, lo script "Aperto ora" in fondo e i
-dati per Google (`openingHoursSpecification`) in alto.
+Vanno aggiornati in **tre** punti di `index.html`: la tabella, `LOCALE.fasce` nello script in fondo
+(lo usano sia "Aperto ora" sia gli ordini) e i dati per Google (`openingHoursSpecification`) in alto.
+
+## Ordini dal sito (ritiro, si paga alla cassa)
+- Accanto a ogni piatto c'è un **+**. Se serve, chiede solo/Menù, salsa, carne o gusto.
+- Il carrello sta in un pannello a forma di chat ("D'Aladin · Online"). Il cliente mette nome,
+  orario di ritiro e note, poi preme **Invia su WhatsApp**: si apre WhatsApp con l'ordine già scritto
+  e lui deve solo premere invia.
+- Il locale riceve l'ordine sul telefono e **risponde per confermarlo** (così ha anche il numero
+  del cliente: niente ordini scherzo). Si paga alla cassa al ritiro.
+- "Online" = dentro l'orario. Gli ordini chiudono 15 minuti prima della chiusura (`stopOrdini`),
+  orari di ritiro ogni 15 minuti con almeno 15 di anticipo (`anticipo`). Fuori orario l'ordine si
+  prepara ma non si invia.
+- I prezzi li legge dal menu in HTML: un prezzo cambiato lì vale anche per gli ordini. Un piatto
+  nuovo (copiando una riga `<li class="piatto">`) riceve il + da solo.
+- Il carrello resta salvato nel telefono del cliente anche se chiude la pagina.
+- Niente server né costi: funziona anche sull'anteprima GitHub Pages.
+
+## Riusarlo per un altro locale
+`ordine.js` e `ordine.css` non sanno niente di D'Aladin. Per un altro fast food:
+1. menu in HTML con la stessa struttura (`.categoria` > `.piatto` > `.nome` / `.prezzo` / `.prezzo-menu`);
+2. attributi `data-ordine-*` sulle categorie dove servono scelte (vedi il commento sopra il menu);
+3. blocco `LOCALE` in fondo a `index.html`: nome, sigla, numero WhatsApp, orari.
 
 ## Farsi trovare su Google (dopo la pubblicazione)
 Il sito da solo non basta: per "fast food rovereto" Google mostra prima la **mappa con 3 locali**,
